@@ -16,7 +16,7 @@ export default function Hero() {
         <p className="identity-location">{profile.location}, India</p>
         <div className="identity-links">
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn Profile <span aria-hidden="true">↗</span></a>
-          <a href={`mailto:${profile.email}`}>Email · {profile.email} <span aria-hidden="true">↗</span></a>
+          <a href={`mailto:${profile.email}`}>{profile.email} <span aria-hidden="true">↗</span></a>
           <a href={`https://wa.me/${profile.phone.replace(/\D/g, '')}`} target="_blank" rel="noopener noreferrer">WhatsApp <span aria-hidden="true">↗</span></a>
         </div>
         <div className="tenure-pedigree">
