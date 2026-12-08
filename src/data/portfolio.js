@@ -1,6 +1,6 @@
 ﻿export const profile = {
   name: 'Ashish Sharma',
-  designation: 'SEO Specialist | Technical SEO | Organic Growth | Frontend Development',
+  designation: 'SEO Specialist | Technical SEO | Frontend Development',
   location: 'New Delhi',
   email: 'ashishrdsharma@gmail.com',
   phone: '+91 9151600297',
