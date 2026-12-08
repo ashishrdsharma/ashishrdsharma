@@ -3,17 +3,17 @@ import { profile } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
 
 const NAV_ITEMS = [
+  { id: 'blueprint', label: 'Blueprint' },
   { id: 'operating-model', number: '01', label: 'Operating Model' },
-  { id: 'value-proposition', number: '02', label: 'Value Proposition' },
-  { id: 'career', number: '03', label: 'Career Progression' },
-  { id: 'projects', number: '04', label: 'Case Dossiers' },
-  { id: 'academic-profile', number: '05', label: 'Academic Profile' },
-  { id: 'essays', number: '06', label: 'Essays' },
+  { id: 'career', number: '02', label: 'Career Progression' },
+  { id: 'projects', number: '03', label: 'Case Dossiers' },
+  { id: 'academic-profile', number: '04', label: 'Academic Profile' },
+  { id: 'essays', number: '05', label: 'Essays' },
 ];
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState('operating-model');
+  const [activeSection, setActiveSection] = useState('blueprint');
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -60,7 +60,7 @@ export default function Navbar() {
               aria-current={activeSection === id ? 'location' : undefined}
               onClick={closeMenu}
             >
-              <span className="nav-number">{number}</span>
+              {number && <span className="nav-number">{number}</span>}
               <span>{label}</span>
             </a>
           ))}

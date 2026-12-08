@@ -1,4 +1,5 @@
 import { experience, metrics, profile } from '../data/portfolio';
+import CapabilityMap from './CapabilityMap';
 import './Hero.css';
 
 export default function Hero() {
@@ -47,6 +48,8 @@ export default function Hero() {
           ))}
         </div>
       </div>
+
+      <CapabilityMap />
     </section>
   );
 }

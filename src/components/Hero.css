@@ -1,16 +1,16 @@
 .site-shell .hero-section {
   min-height: 0;
   margin-top: 16px;
-  grid-template-columns: minmax(245px, 27%) minmax(0, 1fr);
 }
 
 .site-shell .hero-section .identity-panel,
-.site-shell .hero-section .hero-editorial {
+.site-shell .hero-section .hero-editorial,
+.site-shell .hero-section .system-panel {
   padding: 20px;
 }
 
 .site-shell .hero-section .hero-editorial {
-  border-right: 0;
+  border-right: 1px solid var(--rule);
 }
 
 .site-shell .hero-section .eyebrow {
@@ -56,6 +56,7 @@
 }
 
 .site-shell .hero-section .portrait-frame img {
+  height: 240px;
   aspect-ratio: 0.86;
 }
 
@@ -133,14 +134,15 @@
 
 @media (max-width: 1220px) {
   .site-shell .hero-section .identity-panel,
-  .site-shell .hero-section .hero-editorial {
+  .site-shell .hero-section .hero-editorial,
+  .site-shell .hero-section .system-panel {
     padding: 17px;
   }
 }
 
 @media (max-width: 1080px) {
-  .site-shell .hero-section {
-    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+  .site-shell .hero-section .hero-editorial {
+    border-right: 0;
   }
 }
 
@@ -154,16 +156,44 @@
     padding: 18px;
   }
 
+  .site-shell .hero-section .identity-designation,
+  .site-shell .hero-section .identity-location {
+    font-size: 0.76rem;
+  }
+
   .site-shell .hero-section .hero-editorial {
     padding: 20px 18px;
+  }
+
+  .site-shell .hero-section .system-panel {
+    padding: 20px 18px;
+  }
+
+  .site-shell .hero-section .hero-summary {
+    margin-top: 10px;
+    font-size: 0.9rem;
+    line-height: 1.44;
+  }
+
+  .site-shell .hero-section .metric-list {
+    margin-top: 18px;
+  }
+
+  .site-shell .hero-section .metric-row {
+    min-height: 50px;
+    padding: 6px 4px;
   }
 
   .site-shell .hero-section .portrait-frame {
     max-width: 180px;
   }
 
+  .site-shell .hero-section .portrait-frame img {
+    height: 180px;
+  }
+
   .site-shell .hero-section .hero-editorial h1 {
-    font-size: clamp(2rem, 7vw, 2.7rem);
+    font-size: clamp(1.85rem, 7vw, 2.4rem);
   }
 
   .tenure-pedigree {
@@ -190,6 +220,10 @@
     padding: 18px 14px;
   }
 
+  .site-shell .hero-section .system-panel {
+    padding: 18px 14px;
+  }
+
   .site-shell .hero-section .portrait-frame {
     grid-row: 1 / span 5;
     width: 100%;
@@ -197,7 +231,11 @@
     margin: 0;
   }
 
+  .site-shell .hero-section .portrait-frame img {
+    height: 120px;
+  }
+
   .site-shell .hero-section .hero-editorial h1 {
-    font-size: 2rem;
+    font-size: 1.85rem;
   }
 }
