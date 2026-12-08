@@ -1,0 +1,225 @@
+.career-experience-layout {
+  display: block;
+  margin-top: 24px;
+}
+
+.experience-browser {
+  display: grid;
+  grid-template-columns: minmax(190px, 0.78fr) minmax(0, 1.22fr);
+  align-items: stretch;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-surface);
+}
+
+.experience-navigation {
+  display: grid;
+  max-height: 690px;
+  overflow: auto;
+  align-content: start;
+  border-right: 1px solid var(--rule-strong);
+  background: var(--bg-well);
+}
+
+.experience-nav-button {
+  display: grid;
+  width: 100%;
+  min-width: 0;
+  min-height: 82px;
+  padding: 11px 12px;
+  align-items: center;
+  grid-template-columns: 42px minmax(0, 1fr);
+  gap: 10px;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-left: 3px solid transparent;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+.experience-nav-button:hover,
+.experience-nav-button.is-selected {
+  background: var(--bg-surface);
+}
+
+.experience-nav-button.is-selected {
+  border-left-color: var(--accent);
+}
+
+.experience-nav-button .company-mark {
+  width: 40px;
+  height: 40px;
+}
+
+.experience-nav-copy {
+  display: grid;
+  min-width: 0;
+  gap: 3px;
+}
+
+.experience-nav-copy strong,
+.experience-nav-copy > span:not(.timeline-date) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.experience-nav-copy strong {
+  font-size: 0.79rem;
+  line-height: 1.3;
+}
+
+.experience-nav-copy > span:not(.timeline-date) {
+  color: var(--ink-secondary);
+  font-size: 0.72rem;
+  line-height: 1.35;
+}
+
+.experience-nav-copy .timeline-date {
+  font-size: 0.59rem;
+  line-height: 1.35;
+}
+
+.experience-detail-card {
+  min-width: 0;
+  padding: 20px;
+  background: var(--bg-surface);
+}
+
+.experience-detail-header {
+  display: flex;
+  padding-bottom: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.experience-company-heading {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 12px;
+}
+
+.experience-company-heading .company-mark {
+  flex: 0 0 46px;
+}
+
+.experience-company-heading h4 {
+  margin-top: 3px;
+  font-size: 1.03rem;
+  line-height: 1.3;
+}
+
+.experience-location {
+  margin-top: 3px;
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+}
+
+.experience-duration {
+  flex: 0 0 auto;
+  padding: 5px 7px;
+  border: 1px solid var(--rule);
+  color: var(--accent);
+  font: 600 0.64rem/1.35 var(--font-mono);
+  text-align: right;
+}
+
+.experience-facts {
+  display: grid;
+  margin-top: 15px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-top: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+}
+
+.experience-facts > div {
+  display: grid;
+  min-width: 0;
+  padding: 9px 10px;
+  align-content: start;
+  gap: 4px;
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+
+.experience-facts > div:last-child {
+  grid-column: 1 / -1;
+}
+
+.experience-facts strong {
+  color: var(--ink-secondary);
+  font-size: 0.77rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+}
+
+.experience-detail-section {
+  margin-top: 18px;
+}
+
+.experience-detail-section .subsection-label {
+  margin-bottom: 0;
+  font-size: 0.64rem;
+}
+
+.experience-detail-card .responsibility-list {
+  margin-top: 8px;
+  font-size: 0.81rem;
+}
+
+.experience-detail-card .responsibility-list li + li {
+  margin-top: 6px;
+}
+
+.experience-detail-card .role-tags {
+  margin-top: 8px;
+}
+
+.experience-detail-card .role-projects {
+  margin-top: 7px;
+}
+
+.experience-source-note {
+  margin-top: 18px;
+}
+
+@media (max-width: 760px) {
+  .experience-browser {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .experience-navigation {
+    max-height: 360px;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .experience-nav-button {
+    min-height: 72px;
+  }
+
+  .experience-detail-card {
+    padding: 18px;
+  }
+}
+
+@media (max-width: 430px) {
+  .experience-detail-card {
+    padding: 15px 13px;
+  }
+
+  .experience-detail-header {
+    flex-direction: column;
+  }
+
+  .experience-duration {
+    margin-left: 58px;
+  }
+
+  .experience-facts > div {
+    padding: 8px;
+  }
+}

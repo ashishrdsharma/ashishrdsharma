@@ -1,60 +1,76 @@
-import React from 'react';
-import Button from './ui/Button';
+﻿import { useEffect, useState } from 'react';
+import { profile } from '../data/portfolio';
+import { useTheme } from '../context/ThemeContext';
 
-function IconMoon({ className = '' }) {
+const NAV_ITEMS = [
+  { id: 'blueprint', number: '01', label: 'Blueprint' },
+  { id: 'career', number: '02', label: 'Career Progression' },
+  { id: 'projects', number: '03', label: 'Case Dossiers' },
+  { id: 'academic-profile', number: '04', label: 'Academic Profile' },
+  { id: 'essays', number: '05', label: 'Essays' },
+];
+
+export default function Navbar() {
+  const { theme, toggleTheme } = useTheme();
+  const [activeSection, setActiveSection] = useState('blueprint');
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const sections = NAV_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean);
+    if (!('IntersectionObserver' in window)) return undefined;
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) setActiveSection(visible.target.id);
+    }, { rootMargin: '-16% 0px -70% 0px', threshold: [0, 0.15, 0.35, 0.6] });
+    sections.forEach((section) => observer.observe(section));
+    return () => observer.disconnect();
+  }, []);
+
+  const closeMenu = () => setMenuOpen(false);
+
   return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
-    </svg>
+    <header className="title-rail">
+      <div className="header-inner">
+        <a className="brand-lockup" href="#top" onClick={closeMenu} aria-label="Ashish Sharma, back to top">
+          <span className="brand-name">ASHISH SHARMA</span>
+          <span className="brand-divider" aria-hidden="true">/</span>
+          <span className="brand-discipline">SEO SPECIALIST</span>
+        </a>
+
+        <button
+          className="menu-toggle"
+          type="button"
+          aria-expanded={menuOpen}
+          aria-controls="primary-navigation"
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          <span>{menuOpen ? 'Close' : 'Menu'}</span>
+          <span className="menu-toggle-mark" aria-hidden="true">{menuOpen ? '−' : '+'}</span>
+        </button>
+
+        <nav id="primary-navigation" className={`primary-navigation${menuOpen ? ' is-open' : ''}`} aria-label="Primary navigation">
+          {NAV_ITEMS.map(({ id, number, label }) => (
+            <a
+              className={`nav-link${activeSection === id ? ' is-active' : ''}`}
+              href={`#${id}`}
+              key={id}
+              aria-current={activeSection === id ? 'location' : undefined}
+              onClick={closeMenu}
+            >
+              <span className="nav-number">{number}</span>
+              <span>{label}</span>
+            </a>
+          ))}
+          <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>
+            <span aria-hidden="true">{theme === 'light' ? '☼' : '◐'}</span> {theme === 'light' ? 'Slate' : 'Light'}
+          </button>
+          <button className="print-link print-button" type="button" onClick={() => window.print()}>
+            <span aria-hidden="true">▤</span> Print CV
+          </button>
+        </nav>
+      </div>
+    </header>
   );
 }
-
-function IconSun({ className = '' }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <circle cx="12" cy="12" r="4" />
-      <path d="M12 2v2" />
-      <path d="M12 20v2" />
-      <path d="m4.93 4.93 1.41 1.41" />
-      <path d="m17.66 17.66 1.41 1.41" />
-      <path d="M2 12h2" />
-      <path d="M20 12h2" />
-      <path d="m6.34 17.66-1.41 1.41" />
-      <path d="m19.07 4.93-1.41 1.41" />
-    </svg>
-  );
-}
-
-function IconMenu({ className = '' }) {
-  return (
-    <svg viewBox="0 0 24 24" className={className} fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M4 6h16" />
-      <path d="M4 12h16" />
-      <path d="M4 18h16" />
-    </svg>
-  );
-}
-
-export default function Navbar({ onHireMe }) {
-  return (
-    <div className="flex items-center justify-end gap-4">
-      <Button
-        variant="primary"
-        onClick={onHireMe}
-        className="gap-2 px-6 py-2 text-sm font-extrabold shadow-lg shadow-primary/35"
-      >
-        <span>HIRE ME</span>
-        <span className="grid h-6 w-6 place-items-center rounded-full bg-slate-900/10 text-base leading-none">➔</span>
-      </Button>
-
-      <Button
-        variant="icon"
-        aria-label="Menu"
-        className=""
-      >
-        <IconMenu className="h-5 w-5" />
-      </Button>
-    </div>
-  );
-}
-

@@ -1,0 +1,24 @@
+.academic-profile-grid {
+  display: grid;
+  margin-top: 24px;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  gap: 32px;
+}
+
+.academic-profile-secondary {
+  display: grid;
+  min-width: 0;
+  align-content: start;
+  gap: 24px;
+}
+
+.academic-profile-section .academic-block + .academic-block {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .academic-profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+}

@@ -1,31 +1,15 @@
-import React from 'react';
-import Button from './ui/Button';
+﻿import { profile } from '../data/portfolio';
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/10 bg-[#0f171a]/95 py-8 text-center text-sm text-slate-400">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-4 md:flex-row md:justify-between">
-        <p className="text-base font-semibold text-white">Ashishd Dev</p>
-        <div className="flex items-center gap-4">
-          <Button
-            as="a"
-            variant="outline"
-            href="#"
-            className="!px-3 !py-1 !text-xs !min-h-[30px]"
-          >
-            GitHub
-          </Button>
-          <Button
-            as="a"
-            variant="outline"
-            href="#"
-            className="!px-3 !py-1 !text-xs !min-h-[30px]"
-          >
-            LinkedIn
-          </Button>
-        </div>
-      </div>
-      <p className="mt-4">© {new Date().getFullYear()} Ashishd Dev. All rights reserved.</p>
+    <footer className="site-footer">
+      <div className="footer-identity"><a className="footer-brand" href="#top">Ashish Sharma <span>SEO Specialist · Frontend Development</span></a><span>{profile.location}, India</span></div>
+      <nav className="footer-links" aria-label="Contact and resume links">
+        <a href={`mailto:${profile.email}`}>Email</a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+        <a href={profile.resume} download="Ashish-Sharma-Resume.pdf">Download CV ↓</a>
+        <button type="button" onClick={() => window.print()}>Print CV</button>
+      </nav>
     </footer>
   );
 }

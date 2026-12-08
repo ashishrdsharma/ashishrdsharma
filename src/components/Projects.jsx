@@ -1,158 +1,151 @@
-import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaReact, FaAngular, FaMobile, FaDesktop, FaSearch } from 'react-icons/fa';
-import CTA from './CTA';
-import Card from './ui/Card';
-import Button from './ui/Button';
+import { useState } from 'react';
+import { developmentProjects, erpProjects, seoProjects } from '../data/portfolio';
+import SectionHeading from './ui/SectionHeading';
+import './Projects.css';
 
-const tabs = ['ALL', 'WEB', 'MOBILE', 'FULLSTACK', 'DIGITAL MARKETING'];
-
-const projects = [
-  {
-    icon: <FaReact />,
-    title: 'SaaS Marketing Platform',
-    stack: 'React, Tailwind, Node',
-    description: 'Modern UI for marketing campaign management.',
-    image: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=900&q=80',
-    category: 'WEB',
-  },
-  {
-    icon: <FaAngular />,
-    title: 'Analytics Dashboard',
-    stack: 'Angular, NgRx, Chart.js',
-    description: 'Data-heavy dashboard with performance tuning.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
-    category: 'WEB',
-  },
-  {
-    icon: <FaDesktop />,
-    title: 'E-commerce UI Redesign',
-    stack: 'React, Next.js, Stripe',
-    description: 'Mobile-first shopping experience with quick checkout.',
-    image: 'https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=900&q=80',
-    category: 'FULLSTACK',
-  },
-  {
-    icon: <FaMobile />,
-    title: 'Support Ticket System',
-    stack: 'Angular, Firebase, Tailwind',
-    description: 'Real-time support dashboard and ticket tracking.',
-    image: 'https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=80',
-    category: 'MOBILE',
-  },
-  {
-    icon: <FaSearch />,
-    title: 'SEO Campaign Dashboard',
-    stack: 'React, Google Analytics, SEMrush',
-    description: 'Comprehensive SEO tracking and campaign management platform.',
-    image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80',
-    category: 'DIGITAL MARKETING',
-  },
-  {
-    icon: <FaSearch />,
-    title: 'Social Media Analytics Tool',
-    stack: 'Vue.js, Social APIs, Chart.js',
-    description: 'Multi-platform social media performance analytics and reporting.',
-    image: 'https://images.unsplash.com/photo-1611224923853-80b023f02d71?auto=format&fit=crop&w=900&q=80',
-    category: 'DIGITAL MARKETING',
-  },
-  {
-    icon: <FaSearch />,
-    title: 'PPC Campaign Manager',
-    stack: 'React, Google Ads API, Node.js',
-    description: 'Automated PPC campaign optimization and budget management.',
-    image: 'https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=900&q=80',
-    category: 'DIGITAL MARKETING',
-  },
+const GROUPS = [
+  { id: 'seo', label: 'SEO Projects', marker: '01', projects: seoProjects },
+  { id: 'development', label: 'Frontend & Web Development', marker: '02', projects: developmentProjects },
+  { id: 'erp', label: 'ERP & Oracle D2K', marker: '03', projects: erpProjects.slice(0, 4) },
 ];
 
-export default function Projects() {
-  const [activeTab, setActiveTab] = useState('ALL');
+const PROJECT_LABELS = {
+  'hiringscout-ai': 'HiringScout.ai',
+  'ellax-estates': 'Ella X Estates',
+  skillinventory: 'SkillInventory – Clavis Digital',
+  'newton-erp': 'Newton ERP',
+};
 
-  const filtered =
-    activeTab === 'ALL'
-      ? projects
-      : projects.filter((p) => p.category === activeTab);
+function projectName(project) {
+  return PROJECT_LABELS[project.id] ?? project.name;
+}
+
+function hasDocumentedScope(project) {
+  if (!project.scope) return false;
+  return !/not supplied|not provided|not itemized|not verified|^listed as .*project reference|^project reference supplied|^company project reference supplied|^original resume project reference/i.test(project.scope);
+}
+
+function ProjectDetails({ project, group }) {
+  const documentedScope = hasDocumentedScope(project);
+  const hasDocumentedDetails = documentedScope
+    || project.responsibilities?.length
+    || project.technologies?.length
+    || project.outcomes?.length;
+  const websiteUrl = project.url && project.urlVerified !== false ? project.url : null;
 
   return (
-    <section id="projects" className="text-white space-y-3">
-      {/* 🔥 TABS */}
-      <div className="flex gap-2 overflow-x-auto scrollbar-hide bg-white/5 rounded-xl p-1 sm:gap-0 sm:overflow-hidden sm:p-0">
-        {tabs.map((tab) => (
-          <Button
-            key={tab}
-            variant={activeTab === tab ? "primary" : "ghost"}
-            onClick={() => setActiveTab(tab)}
-            className="min-w-max px-4 py-2.5 text-xs sm:text-sm flex-1 sm:flex-1 relative z-10 min-h-[40px] border-transparent"
-          >
-            {tab}
-            {activeTab === tab && (
-              <motion.div
-                layoutId="tab-project"
-                className="absolute inset-0 bg-white/10 rounded-full"
-              />
-            )}
-          </Button>
-        ))}
+    <article className="dossier-detail" id="dossier-detail" aria-live="polite" aria-atomic="true">
+      <div className="dossier-detail-top">
+        <div>
+          <span className="section-code">DOSSIER {group.marker} // {group.label.toUpperCase()}</span>
+          <h3>{projectName(project)}</h3>
+        </div>
+        <span className="dossier-status">PROJECT REFERENCE</span>
       </div>
+      <p className="dossier-industry"><span className="micro-label">CATEGORY</span>{group.label}</p>
+      {project.industry && !project.industry.startsWith('Not verified') && (
+        <p className="dossier-industry"><span className="micro-label">INDUSTRY</span>{project.industry}</p>
+      )}
+      <div className="dossier-detail-copy">
+        <h4>Documented project information</h4>
+        {documentedScope ? (
+          <p>{project.scope}</p>
+        ) : !hasDocumentedDetails ? (
+          <p className="source-note">Detailed project information is not available in the supplied resume.</p>
+        ) : null}
+      </div>
+      {project.role && (
+        <div className="dossier-info-block">
+          <span className="micro-label">{group.id === 'seo' ? 'RELATED DOCUMENTED CONTEXT' : 'DOCUMENTED ROLE'}</span>
+          <p>{project.role}</p>
+        </div>
+      )}
+      {project.responsibilities?.length > 0 && (
+        <div className="dossier-info-block">
+          <span className="micro-label">RESPONSIBILITIES</span>
+          <ul className="responsibility-list">
+            {project.responsibilities.map((responsibility) => <li key={responsibility}>{responsibility}</li>)}
+          </ul>
+        </div>
+      )}
+      {project.technologies?.length > 0 && (
+        <div className="dossier-info-block">
+          <span className="micro-label">TECHNOLOGIES</span>
+          <ul className="inline-tags">{project.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+        </div>
+      )}
+      {project.outcomes?.length > 0 && (
+        <div className="dossier-info-block">
+          <span className="micro-label">DOCUMENTED OUTCOMES</span>
+          <ul className="responsibility-list">
+            {project.outcomes.map((outcome) => <li key={outcome}>{outcome}</li>)}
+          </ul>
+        </div>
+      )}
+      {websiteUrl && (
+        <div className="dossier-link-row">
+          <span className="micro-label">WEBSITE</span>
+          <a href={websiteUrl} target="_blank" rel="noopener noreferrer">{websiteUrl.replace(/^https?:\/\//, '')} <span aria-hidden="true">↗</span></a>
+        </div>
+      )}
+    </article>
+  );
+}
 
-      {/* 🔥 PROJECTS + CTA */}
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={activeTab}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -10 }}
-          className="space-y-4"
-        >
+export default function Projects() {
+  const [activeGroup, setActiveGroup] = useState(GROUPS[0]);
+  const [selectedId, setSelectedId] = useState(GROUPS[0].projects[0].id);
+  const activeProject = activeGroup.projects.find((project) => project.id === selectedId) ?? activeGroup.projects[0];
 
-          {/* PROJECTS GRID */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {filtered.map((item, i) => (
-              <Card key={i} hover="both" className="p-4">
-                <div className="relative overflow-hidden rounded-lg mb-3">
-                  <img
-                    src={item.image}
-                    alt={item.title}
-                    className="w-full h-32 object-cover transition-transform duration-500 group-hover:scale-110"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                  <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-xs font-semibold text-white opacity-0 transition-all duration-300 group-hover:opacity-100">
-                    View Project
-                  </span>
-                </div>
+  const selectGroup = (group) => {
+    setActiveGroup(group);
+    setSelectedId(group.projects[0].id);
+  };
 
-                <div className="text-2xl mb-2 text-primary">
-                  {item.icon}
-                </div>
-
-                <h3 className="text-base font-semibold text-white">
-                  {item.title}
-                </h3>
-
-                <p className="text-xs text-slate-400 mt-1">
-                  {item.stack}
-                </p>
-
-                <p className="text-xs text-slate-300 mt-2 leading-relaxed">
-                  {item.description}
-                </p>
-              </Card>
+  return (
+    <section id="projects" className="content-section anchor-section dossiers-section" aria-labelledby="projects-title">
+      <SectionHeading
+        code="SECTION 02 // AUDITED EXECUTION"
+        title="Signature Production Case Dossiers"
+        id="projects-title"
+      />
+      <nav className="project-category-tabs" aria-label="Project categories">
+        {GROUPS.map((group) => (
+          <button
+            className={`dossier-tab${activeGroup.id === group.id ? ' is-selected' : ''}`}
+            key={group.id}
+            type="button"
+            aria-pressed={activeGroup.id === group.id}
+            onClick={() => selectGroup(group)}
+          >
+            <span>{group.marker}</span>{group.label}
+          </button>
+        ))}
+      </nav>
+      <div className="dossier-interface project-browser">
+        <aside className="dossier-sidebar" aria-label={`${activeGroup.label} project selector`}>
+          <div className="dossier-list" aria-label={`${activeGroup.label} list`}>
+            {activeGroup.projects.map((project, index) => (
+              <button
+                className={`dossier-choice${activeProject.id === project.id ? ' is-selected' : ''}`}
+                key={project.id}
+                type="button"
+                aria-pressed={activeProject.id === project.id}
+                aria-controls="dossier-detail"
+                onClick={() => setSelectedId(project.id)}
+              >
+                <span className="dossier-icon" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
+                <span className="dossier-choice-copy">
+                  <span className="dossier-meta">{activeGroup.label.toUpperCase()}</span>
+                  <strong>{projectName(project)}</strong>
+                </span>
+                <span className="dossier-chevron" aria-hidden="true">›</span>
+              </button>
             ))}
           </div>
-
-          {/* 🔥 CTA */}
-          <motion.div
-            initial={{ opacity: 0, y: 35 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-          >
-            <CTA />
-          </motion.div>
-
-        </motion.div>
-      </AnimatePresence>
-
+        </aside>
+        <ProjectDetails project={activeProject} group={activeGroup} />
+      </div>
     </section>
   );
 }
