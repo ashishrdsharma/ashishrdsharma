@@ -73,7 +73,8 @@ dist
 
 # Gatsby files
 .cache/
-public
+/public/*
+!/public/profile-img.png
 
 # Storybook build outputs
 .out

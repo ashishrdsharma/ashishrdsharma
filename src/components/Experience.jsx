@@ -13,9 +13,6 @@ function CompanyMark({ entry, loading = 'lazy' }) {
 }
 
 function ExperienceRole({ role, index, isExpanded, onToggle }) {
-  const workMode = role.workMode
-    ?? role.employmentType
-    ?? (role.role.includes('(Freelancer)') ? 'Freelance' : null);
   const projectReferences = role.projectReferences ?? role.projects;
   const toggleId = `experience-role-toggle-${index}`;
   const detailsId = `experience-role-details-${index}`;
@@ -32,18 +29,17 @@ function ExperienceRole({ role, index, isExpanded, onToggle }) {
         onClick={onToggle}
       >
         <span className="experience-role-heading">
-          <span className="section-code">POSITION {String(index + 1).padStart(2, '0')}</span>
-          <span className="experience-role-name" role="heading" aria-level="5">{role.role}</span>
-        </span>
-        <span className="experience-role-meta">
-          <span className="experience-duration">{formatDuration(role.duration)}</span>
-          {role.durationLabel && <span className="experience-role-length">{role.durationLabel}</span>}
-          {workMode && (
-            <span className="experience-role-mode">
-              <span className="experience-role-mode-label">WORK MODE</span>
-              {workMode}
+          <span className="experience-role-position-row">
+            <span className="section-code">POSITION {String(index + 1).padStart(2, '0')}</span>
+            <span className="experience-role-date">
+              {formatDuration(role.duration)}{role.durationLabel && ` · ${role.durationLabel}`}
             </span>
-          )}
+          </span>
+          <span className="experience-role-name" role="heading" aria-level="5">{role.role}</span>
+          <span className="experience-role-mode">
+            <span className="experience-role-mode-label">WORK MODE:</span>
+            {role.workMode ?? 'Not specified'}
+          </span>
         </span>
         <span className="experience-role-indicator" aria-hidden="true">{isExpanded ? '−' : '+'}</span>
       </button>
@@ -109,6 +105,8 @@ function ExperienceRole({ role, index, isExpanded, onToggle }) {
 
 function ExperienceDetails({ entry, expandedRoleIndex, onRoleToggle }) {
   const companyDuration = entry.duration ?? entry.roles[0].duration;
+  const employment = entry.employmentType
+    ?? `${entry.roles[0].role.includes('(Freelancer)') ? 'Freelance' : 'Type not specified'} · ${formatDuration(companyDuration)}`;
 
   return (
     <article className="experience-detail-card" aria-live="polite">
@@ -129,12 +127,10 @@ function ExperienceDetails({ entry, expandedRoleIndex, onRoleToggle }) {
       </header>
 
       <div className="experience-facts">
-        {entry.employmentType && (
-          <div>
-            <span className="micro-label">EMPLOYMENT</span>
-            <strong>{entry.employmentType}</strong>
-          </div>
-        )}
+        <div>
+          <span className="micro-label">EMPLOYMENT</span>
+          <strong>{employment}</strong>
+        </div>
         <div>
           <span className="micro-label">LOCATION</span>
           <strong>{entry.location}</strong>
@@ -205,7 +201,7 @@ export default function Experience() {
             <ExperienceDetails
               entry={selectedExperience}
               expandedRoleIndex={expandedRoleIndex}
-              onRoleToggle={(index) => setExpandedRoleIndex(index)}
+              onRoleToggle={(index) => setExpandedRoleIndex((current) => current === index ? null : index)}
             />
           </div>
         </div>
