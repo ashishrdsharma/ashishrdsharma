@@ -1,5 +1,4 @@
 import { capabilities } from '../data/portfolio';
-import CapabilityMap from './CapabilityMap';
 import './About.css';
 import SectionHeading from './ui/SectionHeading';
 
@@ -26,7 +25,6 @@ export default function About() {
           </article>
         ))}
       </div>
-      <CapabilityMap />
     </section>
   );
 }

@@ -1,0 +1,79 @@
+@media (min-width: 1201px) and (max-width: 1360px) {
+  .title-rail .header-inner {
+    gap: 12px;
+    padding-right: 20px;
+    padding-left: 20px;
+  }
+
+  .title-rail .brand-lockup {
+    min-width: 226px;
+    gap: 7px;
+  }
+
+  .title-rail .brand-name {
+    font-size: 0.7rem;
+  }
+
+  .title-rail .brand-discipline {
+    font-size: 0.64rem;
+  }
+
+  .title-rail .primary-navigation {
+    gap: 8px;
+  }
+
+  .title-rail .nav-link,
+  .title-rail .print-link,
+  .title-rail .theme-toggle {
+    font-size: 0.7rem;
+  }
+}
+
+@media (max-width: 1200px) {
+  .title-rail .header-inner {
+    min-height: 62px;
+    flex-wrap: wrap;
+  }
+
+  .title-rail .menu-toggle {
+    display: inline-flex;
+    min-height: 39px;
+    padding: 0 12px;
+    align-items: center;
+    gap: 10px;
+    border: 1px solid var(--rule);
+    border-radius: 3px;
+    background: var(--bg-surface);
+    color: var(--ink);
+    font: 600 0.76rem var(--font-mono);
+  }
+
+  .title-rail .menu-toggle-mark {
+    color: var(--accent);
+  }
+
+  .title-rail .primary-navigation {
+    display: none;
+    width: 100%;
+    padding: 8px 0 4px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+    gap: 8px 17px;
+  }
+
+  .title-rail .primary-navigation.is-open {
+    display: flex;
+  }
+
+  .title-rail .nav-link::after {
+    bottom: -1px;
+  }
+}
+
+@media (max-width: 370px) {
+  .title-rail .menu-toggle {
+    min-height: 36px;
+    padding: 0 9px;
+    font-size: 0.68rem;
+  }
+}

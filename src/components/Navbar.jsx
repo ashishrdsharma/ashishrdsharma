@@ -1,10 +1,10 @@
 ﻿import { useEffect, useState } from 'react';
 import { profile } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
+import './Navbar.css';
 
 const NAV_ITEMS = [
-  { id: 'blueprint', label: 'Blueprint' },
-  { id: 'operating-model', number: '01', label: 'Operating Model' },
+  { id: 'blueprint', number: '01', label: 'Blueprint' },
   { id: 'career', number: '02', label: 'Career Progression' },
   { id: 'projects', number: '03', label: 'Case Dossiers' },
   { id: 'academic-profile', number: '04', label: 'Academic Profile' },

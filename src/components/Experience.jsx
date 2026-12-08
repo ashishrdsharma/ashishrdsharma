@@ -3,10 +3,6 @@ import { experience } from '../data/portfolio';
 import './Experience.css';
 import SectionHeading from './ui/SectionHeading';
 
-const experienceRoles = experience.flatMap((entry, entryIndex) => (
-  entry.roles.map((role, roleIndex) => ({ entry, role, entryIndex, roleIndex }))
-));
-
 const formatDuration = (duration) => duration.replace(' - ', ' – ');
 
 function CompanyMark({ entry, loading = 'lazy' }) {
@@ -16,10 +12,82 @@ function CompanyMark({ entry, loading = 'lazy' }) {
   return <img className="company-mark" src={entry.logo} alt="" loading={loading} />;
 }
 
-function ExperienceDetails({ entry, role }) {
-  const employmentType = role.employmentType
-    ?? entry.employmentType
-    ?? (role.role.includes('(Freelancer)') ? 'Freelance' : 'Not specified');
+function ExperienceRole({ role, index }) {
+  const workMode = role.workMode
+    ?? role.employmentType
+    ?? (role.role.includes('(Freelancer)') ? 'Freelance' : null);
+  const projectReferences = role.projectReferences ?? role.projects;
+
+  return (
+    <section className="experience-role-card" aria-label={`${role.role} position`}>
+      <header className="experience-role-header">
+        <div>
+          <span className="section-code">POSITION {String(index + 1).padStart(2, '0')}</span>
+          <h5>{role.role}</h5>
+        </div>
+        <div className="experience-role-meta">
+          <span className="experience-duration">{formatDuration(role.duration)}</span>
+          {role.durationLabel && <span className="experience-role-length">{role.durationLabel}</span>}
+          {workMode && (
+            <span className="experience-role-mode">
+              <span className="experience-role-mode-label">WORK MODE</span>
+              {workMode}
+            </span>
+          )}
+        </div>
+      </header>
+
+      {role.description && <p className="experience-role-summary">{role.description}</p>}
+
+      {role.responsibilities?.length > 0 && (
+        <section className="experience-detail-section" aria-label="Responsibilities and contributions">
+          <h6 className="subsection-label">RESPONSIBILITIES & CONTRIBUTIONS</h6>
+          <ul className="responsibility-list">
+            {role.responsibilities.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+      )}
+      {role.responsibilities?.length === 0 && role.sourceNote && (
+        <p className="source-note experience-source-note">{role.sourceNote}</p>
+      )}
+      {role.achievements?.length > 0 && (
+        <section className="experience-detail-section" aria-label="Achievements">
+          <h6 className="subsection-label">ACHIEVEMENTS</h6>
+          <ul className="responsibility-list">
+            {role.achievements.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </section>
+      )}
+      {role.technologies?.length > 0 && (
+        <section className="experience-detail-section" aria-label="Technologies">
+          <h6 className="subsection-label">TECHNOLOGIES</h6>
+          <div className="role-tags">{role.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
+        </section>
+      )}
+      {role.tools?.length > 0 && (
+        <section className="experience-detail-section" aria-label="Tools and platforms">
+          <h6 className="subsection-label">TOOLS & PLATFORMS</h6>
+          <div className="role-tags">{role.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
+        </section>
+      )}
+      {role.skills?.length > 0 && (
+        <section className="experience-detail-section" aria-label="Skills">
+          <h6 className="subsection-label">SKILLS</h6>
+          <div className="role-tags">{role.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+        </section>
+      )}
+      {projectReferences?.length > 0 && (
+        <section className="experience-detail-section" aria-label="Project references">
+          <h6 className="subsection-label">PROJECT REFERENCES</h6>
+          <div className="role-tags">{projectReferences.map((project) => <span key={project}>{project}</span>)}</div>
+        </section>
+      )}
+    </section>
+  );
+}
+
+function ExperienceDetails({ entry }) {
+  const companyDuration = entry.duration ?? entry.roles[0].duration;
 
   return (
     <article className="experience-detail-card" aria-live="polite">
@@ -29,68 +97,41 @@ function ExperienceDetails({ entry, role }) {
           <div>
             <span className="section-code">EMPLOYMENT RECORD</span>
             <h4>{entry.company}</h4>
+            {entry.linkedin && (
+              <a className="company-profile-link" href={entry.linkedin} target="_blank" rel="noopener noreferrer">
+                Company LinkedIn <span aria-hidden="true">↗</span>
+              </a>
+            )}
           </div>
         </div>
-        <span className="experience-duration">{formatDuration(role.duration)}</span>
+        <span className="experience-duration">{formatDuration(companyDuration)}</span>
       </header>
 
       <div className="experience-facts">
-        <div>
-          <span className="micro-label">DESIGNATION</span>
-          <strong>{role.role}</strong>
-        </div>
-        <div>
-          <span className="micro-label">EMPLOYMENT TYPE</span>
-          <strong>{employmentType}</strong>
-        </div>
+        {entry.employmentType && (
+          <div>
+            <span className="micro-label">EMPLOYMENT</span>
+            <strong>{entry.employmentType}</strong>
+          </div>
+        )}
         <div>
           <span className="micro-label">LOCATION</span>
           <strong>{entry.location}</strong>
         </div>
       </div>
 
-      {role.responsibilities?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Responsibilities and contributions">
-          <h5 className="subsection-label">RESPONSIBILITIES & CONTRIBUTIONS</h5>
-          <ul className="responsibility-list">
-            {role.responsibilities.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </section>
-      )}
-      {role.responsibilities?.length === 0 && (
-        <p className="source-note experience-source-note">
-          {role.sourceNote ?? 'No responsibilities were provided for this role.'}
-        </p>
-      )}
-      {role.achievements?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Achievements">
-          <h5 className="subsection-label">ACHIEVEMENTS</h5>
-          <ul className="responsibility-list">
-            {role.achievements.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </section>
-      )}
-      {role.technologies?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Technologies">
-          <h5 className="subsection-label">TECHNOLOGIES</h5>
-          <div className="role-tags">{role.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
-        </section>
-      )}
-      {role.projects?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Project details">
-          <h5 className="subsection-label">PROJECTS</h5>
-          <p className="role-projects">{role.projects.join(', ')}</p>
-        </section>
-      )}
+      <div className="experience-positions">
+        {entry.roles.map((role, index) => (
+          <ExperienceRole key={`${entry.company}-${role.role}`} role={role} index={index} />
+        ))}
+      </div>
     </article>
   );
 }
 
 export default function Experience() {
-  const [selected, setSelected] = useState({ entryIndex: 0, roleIndex: 0 });
-  const selectedExperience = experienceRoles.find(({ entryIndex, roleIndex }) => (
-    entryIndex === selected.entryIndex && roleIndex === selected.roleIndex
-  )) ?? experienceRoles[0];
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const selectedExperience = experience[selectedIndex] ?? experience[0];
 
   return (
     <section id="career" className="content-section anchor-section career-section" aria-labelledby="career-title">
@@ -105,27 +146,32 @@ export default function Experience() {
           <h3 className="subsection-label">PROFESSIONAL EXPERIENCE</h3>
           <div className="experience-browser">
             <nav className="experience-navigation" aria-label="Professional experience">
-              {experienceRoles.map(({ entry, role, entryIndex, roleIndex }) => {
-                const isSelected = selected.entryIndex === entryIndex && selected.roleIndex === roleIndex;
+              {experience.map((entry, index) => {
+                const isSelected = selectedIndex === index;
+                const companyDuration = entry.employmentType
+                  ?? formatDuration(entry.duration ?? entry.roles[0].duration);
+                const roleNames = entry.roles.map((role) => role.role).join(' · ');
+
                 return (
                   <button
                     className={`experience-nav-button${isSelected ? ' is-selected' : ''}`}
-                    key={`${entry.company}-${role.role}-${roleIndex}`}
+                    key={entry.company}
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setSelected({ entryIndex, roleIndex })}
+                    onClick={() => setSelectedIndex(index)}
                   >
                     <CompanyMark entry={entry} />
                     <span className="experience-nav-copy">
                       <strong>{entry.company}</strong>
-                      <span>{role.role}</span>
-                      <span className="timeline-date">{formatDuration(role.duration)}</span>
+                      <span className="experience-nav-roles">{roleNames}</span>
+                      <span className="experience-nav-location">{entry.location}</span>
+                      <span className="timeline-date">{companyDuration}</span>
                     </span>
                   </button>
                 );
               })}
             </nav>
-            <ExperienceDetails entry={selectedExperience.entry} role={selectedExperience.role} />
+            <ExperienceDetails entry={selectedExperience} />
           </div>
         </div>
       </div>

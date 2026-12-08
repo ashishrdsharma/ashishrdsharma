@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { capabilities } from '../data/portfolio';
+import './CapabilityMap.css';
 
 export default function CapabilityMap() {
   const [activeCapability, setActiveCapability] = useState(capabilities[0]);
@@ -21,7 +22,8 @@ export default function CapabilityMap() {
             aria-pressed={activeCapability.number === capability.number}
             onClick={() => setActiveCapability(capability)}
           >
-            <span>{String(index + 1).padStart(2, '0')}</span>{capability.title}
+            <span className="system-option-number">{String(index + 1).padStart(2, '0')}</span>
+            <span className="system-option-label">{capability.title}</span>
           </button>
         ))}
       </div>
