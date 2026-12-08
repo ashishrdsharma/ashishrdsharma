@@ -3,6 +3,12 @@
   margin-top: 16px;
 }
 
+@media (min-width: 1081px) {
+  .site-shell .hero-section {
+    grid-template-columns: minmax(252px, 0.72fr) minmax(0, 1.28fr) minmax(0, 1.28fr);
+  }
+}
+
 .site-shell .hero-section .identity-panel,
 .site-shell .hero-section .hero-editorial,
 .site-shell .hero-section .system-panel {
