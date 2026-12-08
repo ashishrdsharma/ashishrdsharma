@@ -1,3 +1,93 @@
+.site-shell .hero-section {
+  min-height: 0;
+  margin-top: 16px;
+  grid-template-columns: minmax(245px, 27%) minmax(0, 1fr);
+}
+
+.site-shell .hero-section .identity-panel,
+.site-shell .hero-section .hero-editorial {
+  padding: 20px;
+}
+
+.site-shell .hero-section .hero-editorial {
+  border-right: 0;
+}
+
+.site-shell .hero-section .eyebrow {
+  margin-bottom: 12px;
+}
+
+.site-shell .hero-section .hero-editorial h1 {
+  font-size: clamp(2.15rem, 2.7vw, 3rem);
+}
+
+.site-shell .hero-section .hero-summary {
+  margin-top: 13px;
+  font-size: clamp(0.94rem, 1vw, 1.05rem);
+  line-height: 1.5;
+}
+
+.site-shell .hero-section .hero-actions {
+  margin-top: 14px;
+}
+
+.site-shell .hero-section .metric-list {
+  padding-top: 20px;
+}
+
+.site-shell .hero-section .metric-row {
+  min-height: 58px;
+  padding: 9px 4px;
+  grid-template-columns: 80px minmax(0, 1fr);
+  gap: 12px;
+}
+
+.site-shell .hero-section .metric-row strong {
+  font-size: 1.15rem;
+}
+
+.site-shell .hero-section .metric-row span {
+  font-size: 0.82rem;
+}
+
+.site-shell .hero-section .portrait-frame {
+  max-width: 210px;
+  margin: 0 auto 12px;
+}
+
+.site-shell .hero-section .portrait-frame img {
+  aspect-ratio: 0.86;
+}
+
+.site-shell .hero-section .identity-tag {
+  margin-bottom: 6px;
+}
+
+.site-shell .hero-section .identity-designation {
+  font-size: 0.84rem;
+  line-height: 1.4;
+}
+
+.site-shell .hero-section .identity-location {
+  margin-top: 5px;
+  font-size: 0.8rem;
+}
+
+.site-shell .hero-section .identity-links {
+  margin-top: 10px;
+}
+
+.site-shell .hero-section .identity-links a {
+  min-height: 35px;
+  padding: 7px 0;
+  font-size: 0.68rem;
+}
+
+.site-shell .hero-section .tenure-pedigree {
+  margin-top: 10px;
+  padding-top: 8px;
+}
+
 .tenure-pedigree {
   margin-top: 15px;
   padding-top: 12px;
@@ -15,7 +105,7 @@
 .company-logo-frame {
   display: grid;
   width: 40px;
-  height: 38px;
+  height: 36px;
   padding: 3px;
   place-items: center;
   border: 1px solid var(--rule);
@@ -41,12 +131,73 @@
   white-space: nowrap;
 }
 
+@media (max-width: 1220px) {
+  .site-shell .hero-section .identity-panel,
+  .site-shell .hero-section .hero-editorial {
+    padding: 17px;
+  }
+}
+
+@media (max-width: 1080px) {
+  .site-shell .hero-section {
+    grid-template-columns: minmax(240px, 0.8fr) minmax(0, 1.2fr);
+  }
+}
+
 @media (max-width: 760px) {
+  .site-shell .hero-section {
+    margin-top: 18px;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .site-shell .hero-section .identity-panel {
+    padding: 18px;
+  }
+
+  .site-shell .hero-section .hero-editorial {
+    padding: 20px 18px;
+  }
+
+  .site-shell .hero-section .portrait-frame {
+    max-width: 180px;
+  }
+
+  .site-shell .hero-section .hero-editorial h1 {
+    font-size: clamp(2rem, 7vw, 2.7rem);
+  }
+
   .tenure-pedigree {
     grid-column: 1 / -1;
   }
 
   .hero-section .hero-actions {
     flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 430px) {
+  .site-shell .hero-section {
+    margin-top: 14px;
+  }
+
+  .site-shell .hero-section .identity-panel {
+    padding: 14px;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 6px 12px;
+  }
+
+  .site-shell .hero-section .hero-editorial {
+    padding: 18px 14px;
+  }
+
+  .site-shell .hero-section .portrait-frame {
+    grid-row: 1 / span 5;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+  }
+
+  .site-shell .hero-section .hero-editorial h1 {
+    font-size: 2rem;
   }
 }

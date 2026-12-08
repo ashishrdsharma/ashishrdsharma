@@ -3,16 +3,17 @@ import { profile } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
 
 const NAV_ITEMS = [
-  { id: 'blueprint', number: '01', label: 'Blueprint' },
-  { id: 'career', number: '02', label: 'Career Progression' },
-  { id: 'projects', number: '03', label: 'Case Dossiers' },
-  { id: 'academic-profile', number: '04', label: 'Academic Profile' },
-  { id: 'essays', number: '05', label: 'Essays' },
+  { id: 'operating-model', number: '01', label: 'Operating Model' },
+  { id: 'value-proposition', number: '02', label: 'Value Proposition' },
+  { id: 'career', number: '03', label: 'Career Progression' },
+  { id: 'projects', number: '04', label: 'Case Dossiers' },
+  { id: 'academic-profile', number: '05', label: 'Academic Profile' },
+  { id: 'essays', number: '06', label: 'Essays' },
 ];
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const [activeSection, setActiveSection] = useState('blueprint');
+  const [activeSection, setActiveSection] = useState('operating-model');
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {

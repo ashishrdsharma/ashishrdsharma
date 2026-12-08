@@ -6,7 +6,7 @@ export default function Essays() {
     <section id="essays" className="content-section anchor-section essays-section" aria-labelledby="essays-title">
       <div className="essays-heading-row">
         <SectionHeading
-          code="SECTION 04 // THOUGHT LEADERSHIP"
+          code="SECTION 05 // THOUGHT LEADERSHIP"
           title="Published Essays & Articles"
           description="No published article links were supplied. These clearly marked topic placeholders are not published essays."
           id="essays-title"

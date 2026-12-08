@@ -105,7 +105,7 @@ export default function Projects() {
   return (
     <section id="projects" className="content-section anchor-section dossiers-section" aria-labelledby="projects-title">
       <SectionHeading
-        code="SECTION 02 // AUDITED EXECUTION"
+        code="SECTION 03 // AUDITED EXECUTION"
         title="Signature Production Case Dossiers"
         id="projects-title"
       />

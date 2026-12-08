@@ -34,11 +34,11 @@ export default function App() {
         <Navbar />
         <main id="main-content">
           <Hero />
+          <About />
+          <Skills />
           <Experience />
           <Projects />
           <Education />
-          <About />
-          <Skills />
           <Essays />
         </main>
         <Footer />

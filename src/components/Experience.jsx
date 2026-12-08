@@ -95,7 +95,7 @@ export default function Experience() {
   return (
     <section id="career" className="content-section anchor-section career-section" aria-labelledby="career-title">
       <SectionHeading
-        code="SECTION 03 // CHRONOLOGY & PEDIGREE"
+        code="SECTION 02 // CHRONOLOGY & PEDIGREE"
         title="Career Progression"
         description="Select a professional experience to view its documented role details."
         id="career-title"

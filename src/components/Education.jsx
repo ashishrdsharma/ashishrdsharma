@@ -6,7 +6,7 @@ export default function Education() {
   return (
     <section id="academic-profile" className="content-section academic-profile-section" aria-labelledby="academic-profile-title">
       <SectionHeading
-        code="ACADEMIC / INDUSTRY / DELIVERY"
+        code="SECTION 04 // ACADEMIC / INDUSTRY / DELIVERY"
         title="Academic Pedigree, Industry Experience & Project Delivery"
         id="academic-profile-title"
       />

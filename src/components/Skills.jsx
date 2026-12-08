@@ -2,7 +2,7 @@
 
 export default function Skills() {
   return (
-    <section className="content-section value-section" aria-label="Value proposition and competencies">
+    <section id="value-proposition" className="content-section value-section" aria-label="Value proposition and competencies">
       <div className="value-column">
         <h2 className="subsection-label">PROFESSIONAL VALUE PROPOSITION</h2>
         <ol className="value-list">
