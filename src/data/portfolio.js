@@ -161,7 +161,15 @@ export const experience = [
     roles: [{
       role: 'SEO Specialist & Frontend Developer (Freelancer)',
       duration: 'May 2025 - Present',
-      responsibilities: ['SEO strategy', 'Technical SEO', 'Analytics and reporting', 'Client and project management', 'Frontend development'],
+      responsibilities: [
+        'SEO Strategy: Execute on-page, off-page, and technical SEO strategies, including keyword research, competitor analysis, content optimization, and link-building activities.',
+        'Technical SEO: Audit website indexing, crawlability, metadata, and structure.',
+        'Analytics & Reporting: Track organic traffic and search performance using GA4, GSC, Google Keyword Planner, Ahrefs, SEMrush, and Screaming Frog.',
+        'Client & Project Management: Manage SEO activities for domestic and international clients, coordinate with cross-functional teams, and ensure timely execution of SEO and web development projects.',
+        'Frontend Development: Develop responsive web interfaces, debug applications, integrate APIs, and optimize frontend code for better performance and user experience.',
+      ],
+      tools: ['Google Analytics 4', 'Google Search Console', 'Google Keyword Planner', 'Ahrefs', 'SEMrush', 'Screaming Frog'],
+      projectReferences: ['zevriko.com', 'hiringscout.ai', 'ninetofive.in', 'mingokart.com'],
     }],
   },
   {
@@ -172,22 +180,6 @@ export const experience = [
     duration: 'September 2021 - April 2025',
     employmentType: 'Full-time · 3 yrs 8 mos',
     roles: [
-      {
-        role: 'SEO Executive',
-        duration: 'September 2021 - September 2022',
-        durationLabel: '1 yr 1 mo',
-        workMode: 'On-site',
-        responsibilities: [
-          'On-Page SEO: Optimized title tags, meta descriptions, headings, URLs, internal links, and website content.',
-          'Off-Page SEO: Executed link-building campaigns, backlink acquisition, directory submissions, and business listings.',
-          'Keyword Research: Identified relevant keywords based on search intent, search volume, competition, and business goals.',
-          'Competitor Analysis: Analyzed competitor rankings, backlink profiles, and content strategies.',
-          'Technical SEO: Audited website structure, crawlability, indexing, and technical issues.',
-          'SEO Reporting: Monitored organic traffic, keyword rankings, backlinks, and website performance.',
-        ],
-        tools: ['Google Analytics', 'Google Search Console', 'Google Keyword Planner', 'Ahrefs', 'SEMrush', 'Screaming Frog SEO Spider'],
-        projectReferences: ['QuickReviewer', 'EllaXestate'],
-      },
       {
         role: 'Frontend Developer',
         duration: 'September 2022 - April 2025',
@@ -207,6 +199,22 @@ export const experience = [
         skills: ['Angular', 'React.js'],
         projectReferences: ['unlimitsdemo.clavis.digital', 'skillinventory.clavis.digital', 'ellaxestates.com', 'clavisign.clavis.digital'],
       },
+      {
+        role: 'SEO Executive',
+        duration: 'September 2021 - September 2022',
+        durationLabel: '1 yr 1 mo',
+        workMode: 'On-site',
+        responsibilities: [
+          'On-Page SEO: Optimized title tags, meta descriptions, headings, URLs, internal links, and website content.',
+          'Off-Page SEO: Executed link-building campaigns, backlink acquisition, directory submissions, and business listings.',
+          'Keyword Research: Identified relevant keywords based on search intent, search volume, competition, and business goals.',
+          'Competitor Analysis: Analyzed competitor rankings, backlink profiles, and content strategies.',
+          'Technical SEO: Audited website structure, crawlability, indexing, and technical issues.',
+          'SEO Reporting: Monitored organic traffic, keyword rankings, backlinks, and website performance.',
+        ],
+        tools: ['Google Analytics', 'Google Search Console', 'Google Keyword Planner', 'Ahrefs', 'SEMrush', 'Screaming Frog SEO Spider'],
+        projectReferences: ['QuickReviewer', 'EllaXestate'],
+      },
     ],
   },
   {
@@ -216,9 +224,13 @@ export const experience = [
     roles: [{
       role: 'Software Developer',
       duration: 'May 2018 - March 2019',
-      responsibilities: [],
+      responsibilities: [
+        'Developed and customized Oracle D2K Forms and Reports for client projects.',
+        'Worked on client-specific change requests, report modifications, and database application enhancements.',
+        'Developed SQL and PL/SQL queries and supported database reporting requirements.',
+      ],
       technologies: ['Oracle D2K (10g/11g)', 'Oracle Forms', 'Oracle Reports', 'SQL', 'PL/SQL'],
-      sourceNote: 'The supplied project information confirms these tools but does not itemize role-specific responsibilities.',
+      projects: ['Bala-Ji Action Tesa', 'FCML', 'Lazar India'],
     }],
   },
   {
@@ -248,7 +260,10 @@ export const experience = [
     roles: [{
       role: 'Intern',
       duration: 'December 2013 - February 2014',
-      responsibilities: ['Facebook application development and website development using PHP and Oracle Database.'],
+      responsibilities: [
+        'Completed an internship involving Facebook application development and website development using PHP and Oracle Database.',
+        'Gained practical exposure to web technologies, application development, and database management.',
+      ],
       technologies: ['PHP', 'Oracle Database'],
     }],
   },
@@ -259,7 +274,12 @@ export const experience = [
     roles: [{
       role: 'SEO Analyst',
       duration: 'October 2012 - April 2013',
-      responsibilities: ['Off-page SEO responsibilities.'],
+      responsibilities: [
+        'Executed off-page SEO activities for websites across travel, tourism, e-commerce, and SaaS industries.',
+        'Worked on backlink acquisition, business listings, directory submissions, and social bookmarking.',
+        'Monitored backlink profiles to support website authority and search visibility.',
+      ],
+      projects: ['Real Estate', 'Hustler', 'SaaS Platforms'],
     }],
   },
   {
@@ -268,7 +288,11 @@ export const experience = [
     roles: [{
       role: 'SEO Executive',
       duration: 'June 2011 - October 2012',
-      responsibilities: ['SEO campaign responsibilities.'],
+      responsibilities: [
+        'Managed off-page SEO campaigns for websites across travel, finance, and e-commerce industries.',
+        'Performed article submissions, directory submissions, and social bookmarking.',
+        'Identified relevant external websites and link-building opportunities to improve backlink profiles and search engine rankings.',
+      ],
     }],
   },
 ];

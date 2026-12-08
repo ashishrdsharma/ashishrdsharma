@@ -222,17 +222,45 @@
 
 .experience-role-header {
   display: flex;
-  padding-bottom: 12px;
+  width: 100%;
+  padding: 0 0 12px;
   align-items: flex-start;
   justify-content: space-between;
   gap: 12px;
+  border: 0;
   border-bottom: 1px solid var(--rule);
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
 }
 
-.experience-role-header h5 {
-  margin-top: 4px;
+.experience-role-heading {
+  display: grid;
+  min-width: 0;
+  gap: 4px;
+}
+
+.experience-role-name {
   font-size: 0.95rem;
+  font-weight: 700;
   line-height: 1.35;
+  transition: color 160ms ease;
+}
+
+.experience-role-header:hover .experience-role-name,
+.experience-role-header:focus-visible .experience-role-name {
+  color: var(--accent);
+}
+
+.experience-role-indicator {
+  display: grid;
+  width: 24px;
+  height: 24px;
+  flex: 0 0 auto;
+  place-items: center;
+  border: 1px solid var(--rule);
+  color: var(--accent);
+  font: 600 0.9rem/1 var(--font-mono);
 }
 
 .experience-role-meta {
@@ -270,6 +298,27 @@
   color: var(--ink-secondary);
   font-size: 0.81rem;
   line-height: 1.5;
+}
+
+.experience-role-content {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition: grid-template-rows 260ms ease, opacity 180ms ease;
+}
+
+.experience-role-card.is-expanded .experience-role-content {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.experience-role-content-inner {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.experience-role-card.is-expanded .experience-role-content-inner {
+  padding-top: 12px;
 }
 
 .experience-role-card .experience-detail-section {
@@ -311,7 +360,15 @@
   }
 
   .experience-role-header {
+    position: relative;
     flex-direction: column;
+    padding-right: 34px;
+  }
+
+  .experience-role-indicator {
+    position: absolute;
+    right: 0;
+    top: 0;
   }
 
   .experience-role-meta {
@@ -329,5 +386,12 @@
 
   .experience-facts > div {
     padding: 8px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-role-content,
+  .experience-role-name {
+    transition: none;
   }
 }

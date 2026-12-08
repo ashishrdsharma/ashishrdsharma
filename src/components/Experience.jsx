@@ -12,20 +12,30 @@ function CompanyMark({ entry, loading = 'lazy' }) {
   return <img className="company-mark" src={entry.logo} alt="" loading={loading} />;
 }
 
-function ExperienceRole({ role, index }) {
+function ExperienceRole({ role, index, isExpanded, onToggle }) {
   const workMode = role.workMode
     ?? role.employmentType
     ?? (role.role.includes('(Freelancer)') ? 'Freelance' : null);
   const projectReferences = role.projectReferences ?? role.projects;
+  const toggleId = `experience-role-toggle-${index}`;
+  const detailsId = `experience-role-details-${index}`;
 
   return (
-    <section className="experience-role-card" aria-label={`${role.role} position`}>
-      <header className="experience-role-header">
-        <div>
+    <article className={`experience-role-card${isExpanded ? ' is-expanded' : ''}`}>
+      <button
+        className="experience-role-header"
+        id={toggleId}
+        type="button"
+        aria-label={`Toggle ${role.role} details`}
+        aria-expanded={isExpanded}
+        aria-controls={detailsId}
+        onClick={onToggle}
+      >
+        <span className="experience-role-heading">
           <span className="section-code">POSITION {String(index + 1).padStart(2, '0')}</span>
-          <h5>{role.role}</h5>
-        </div>
-        <div className="experience-role-meta">
+          <span className="experience-role-name" role="heading" aria-level="5">{role.role}</span>
+        </span>
+        <span className="experience-role-meta">
           <span className="experience-duration">{formatDuration(role.duration)}</span>
           {role.durationLabel && <span className="experience-role-length">{role.durationLabel}</span>}
           {workMode && (
@@ -34,59 +44,70 @@ function ExperienceRole({ role, index }) {
               {workMode}
             </span>
           )}
+        </span>
+        <span className="experience-role-indicator" aria-hidden="true">{isExpanded ? '−' : '+'}</span>
+      </button>
+
+      <div
+        className="experience-role-content"
+        id={detailsId}
+        role="region"
+        aria-labelledby={toggleId}
+        aria-hidden={!isExpanded}
+      >
+        <div className="experience-role-content-inner">
+          {role.description && <p className="experience-role-summary">{role.description}</p>}
+
+          {role.responsibilities?.length > 0 && (
+            <section className="experience-detail-section" aria-label="Responsibilities and contributions">
+              <h6 className="subsection-label">RESPONSIBILITIES & CONTRIBUTIONS</h6>
+              <ul className="responsibility-list">
+                {role.responsibilities.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
+          )}
+          {role.responsibilities?.length === 0 && role.sourceNote && (
+            <p className="source-note experience-source-note">{role.sourceNote}</p>
+          )}
+          {role.achievements?.length > 0 && (
+            <section className="experience-detail-section" aria-label="Achievements">
+              <h6 className="subsection-label">ACHIEVEMENTS</h6>
+              <ul className="responsibility-list">
+                {role.achievements.map((item) => <li key={item}>{item}</li>)}
+              </ul>
+            </section>
+          )}
+          {role.technologies?.length > 0 && (
+            <section className="experience-detail-section" aria-label="Technologies">
+              <h6 className="subsection-label">TECHNOLOGIES</h6>
+              <div className="role-tags">{role.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
+            </section>
+          )}
+          {role.tools?.length > 0 && (
+            <section className="experience-detail-section" aria-label="Tools and platforms">
+              <h6 className="subsection-label">TOOLS & PLATFORMS</h6>
+              <div className="role-tags">{role.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
+            </section>
+          )}
+          {role.skills?.length > 0 && (
+            <section className="experience-detail-section" aria-label="Skills">
+              <h6 className="subsection-label">SKILLS</h6>
+              <div className="role-tags">{role.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
+            </section>
+          )}
+          {projectReferences?.length > 0 && (
+            <section className="experience-detail-section" aria-label="Project references">
+              <h6 className="subsection-label">PROJECT REFERENCES</h6>
+              <div className="role-tags">{projectReferences.map((project) => <span key={project}>{project}</span>)}</div>
+            </section>
+          )}
         </div>
-      </header>
-
-      {role.description && <p className="experience-role-summary">{role.description}</p>}
-
-      {role.responsibilities?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Responsibilities and contributions">
-          <h6 className="subsection-label">RESPONSIBILITIES & CONTRIBUTIONS</h6>
-          <ul className="responsibility-list">
-            {role.responsibilities.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </section>
-      )}
-      {role.responsibilities?.length === 0 && role.sourceNote && (
-        <p className="source-note experience-source-note">{role.sourceNote}</p>
-      )}
-      {role.achievements?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Achievements">
-          <h6 className="subsection-label">ACHIEVEMENTS</h6>
-          <ul className="responsibility-list">
-            {role.achievements.map((item) => <li key={item}>{item}</li>)}
-          </ul>
-        </section>
-      )}
-      {role.technologies?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Technologies">
-          <h6 className="subsection-label">TECHNOLOGIES</h6>
-          <div className="role-tags">{role.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div>
-        </section>
-      )}
-      {role.tools?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Tools and platforms">
-          <h6 className="subsection-label">TOOLS & PLATFORMS</h6>
-          <div className="role-tags">{role.tools.map((tool) => <span key={tool}>{tool}</span>)}</div>
-        </section>
-      )}
-      {role.skills?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Skills">
-          <h6 className="subsection-label">SKILLS</h6>
-          <div className="role-tags">{role.skills.map((skill) => <span key={skill}>{skill}</span>)}</div>
-        </section>
-      )}
-      {projectReferences?.length > 0 && (
-        <section className="experience-detail-section" aria-label="Project references">
-          <h6 className="subsection-label">PROJECT REFERENCES</h6>
-          <div className="role-tags">{projectReferences.map((project) => <span key={project}>{project}</span>)}</div>
-        </section>
-      )}
-    </section>
+      </div>
+    </article>
   );
 }
 
-function ExperienceDetails({ entry }) {
+function ExperienceDetails({ entry, expandedRoleIndex, onRoleToggle }) {
   const companyDuration = entry.duration ?? entry.roles[0].duration;
 
   return (
@@ -122,7 +143,13 @@ function ExperienceDetails({ entry }) {
 
       <div className="experience-positions">
         {entry.roles.map((role, index) => (
-          <ExperienceRole key={`${entry.company}-${role.role}`} role={role} index={index} />
+          <ExperienceRole
+            key={`${entry.company}-${role.role}`}
+            role={role}
+            index={index}
+            isExpanded={expandedRoleIndex === index}
+            onToggle={() => onRoleToggle(index)}
+          />
         ))}
       </div>
     </article>
@@ -131,6 +158,7 @@ function ExperienceDetails({ entry }) {
 
 export default function Experience() {
   const [selectedIndex, setSelectedIndex] = useState(0);
+  const [expandedRoleIndex, setExpandedRoleIndex] = useState(0);
   const selectedExperience = experience[selectedIndex] ?? experience[0];
 
   return (
@@ -158,7 +186,10 @@ export default function Experience() {
                     key={entry.company}
                     type="button"
                     aria-pressed={isSelected}
-                    onClick={() => setSelectedIndex(index)}
+                    onClick={() => {
+                      setSelectedIndex(index);
+                      setExpandedRoleIndex(0);
+                    }}
                   >
                     <CompanyMark entry={entry} />
                     <span className="experience-nav-copy">
@@ -171,7 +202,11 @@ export default function Experience() {
                 );
               })}
             </nav>
-            <ExperienceDetails entry={selectedExperience} />
+            <ExperienceDetails
+              entry={selectedExperience}
+              expandedRoleIndex={expandedRoleIndex}
+              onRoleToggle={(index) => setExpandedRoleIndex(index)}
+            />
           </div>
         </div>
       </div>
