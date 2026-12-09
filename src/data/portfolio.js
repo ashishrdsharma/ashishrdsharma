@@ -62,7 +62,25 @@ export const schematicCapabilities = [
         value: 'On-Page, Off-Page & Technical Site Audits',
         summary: 'Covers foundational on-page optimization (title tags, meta descriptions, headings, URLs, internal links), off-page backlink acquisition, and comprehensive technical website audits.',
         bullets: ['On-Page SEO', 'Off-Page Link Building', 'Technical Site Audits', 'Internal Link Architecture'],
-        sourceNote: 'SEO capabilities are based on documented SEO knowledge, technical optimization practices, website audits, and supplied project information. No unverified client outcomes or performance figures are implied.',
+        sourceNote: 'On-page, off-page, and technical audit inputs reflect documented SEO practices from ARD Web Solution and Clavis Technologies. No unverified performance figures are implied.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // TECHNICAL & ON-PAGE INPUT',
+            value: 'On-Page, Off-Page & Technical Site Audits',
+          },
+          constraint: {
+            label: 'EXECUTION SCOPE',
+            value: 'Title Tags, Meta Tags, URLs & Backlinks',
+          },
+          tier2: {
+            label: 'TIER 02 // CRAWL & LINK DIAGNOSTICS',
+            value: 'Screaming Frog · Ahrefs · Google Search Console',
+          },
+          tier3: {
+            label: 'TIER 03 // ON-PAGE & AUTHORITY READINESS',
+            value: 'Structured Markup · Internal Links · Link Health',
+          },
+        },
       },
       constraint: {
         detailCode: '01 // AUDIT PARAMETERS',
@@ -71,6 +89,24 @@ export const schematicCapabilities = [
         summary: 'Evaluates site architecture, crawl paths, indexation coverage, canonical and meta tag structure, internal linking, and off-page backlink profiles across Screaming Frog and Google Search Console.',
         bullets: ['Website Audits', 'Crawlability & Indexing', 'On-Page Metadata', 'Link Acquisition'],
         sourceNote: 'SEO capabilities are based on documented SEO knowledge, technical optimization practices, website audits, and supplied project information. No unverified client outcomes or performance figures are implied.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // TECHNICAL & ON-PAGE INPUT',
+            value: 'On-Page, Off-Page & Technical Site Audits',
+          },
+          constraint: {
+            label: 'AUDIT PARAMETERS',
+            value: 'Crawlability, Indexing, Metadata & Structure',
+          },
+          tier2: {
+            label: 'TIER 02 // DIAGNOSTIC & SEO TOOLING',
+            value: 'Screaming Frog · Google Search Console · Ahrefs · SEMrush',
+          },
+          tier3: {
+            label: 'TIER 03 // SEARCH HEALTH & VISIBILITY',
+            value: 'Clean Indexing · Authority · Organic Search Readiness',
+          },
+        },
       },
       tier2: {
         detailCode: 'TIER 02 // DIAGNOSTIC & SEO TOOLING',
@@ -78,7 +114,25 @@ export const schematicCapabilities = [
         value: 'Screaming Frog · Google Search Console · Ahrefs · SEMrush',
         summary: 'Executes technical site crawls, indexing checks, backlink auditing, and competitive research using Screaming Frog SEO Spider, Google Search Console, Ahrefs, and SEMrush.',
         bullets: ['Screaming Frog SEO Spider', 'Google Search Console', 'Ahrefs Backlink Audits', 'SEMrush Site Diagnostics'],
-        sourceNote: 'Tooling details reflect the analytics and SEO platforms documented in the supplied resume and professional experience.',
+        sourceNote: 'Diagnostic tooling details reflect Screaming Frog SEO Spider, Google Search Console, Ahrefs, and SEMrush documented in the supplied resume and professional experience.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // DIAGNOSTIC DATA SOURCES',
+            value: 'Site Crawls, Index Logs & Backlink Data',
+          },
+          constraint: {
+            label: 'TOOLING FOCUS',
+            value: 'Audit Accuracy, Coverage & Link Signals',
+          },
+          tier2: {
+            label: 'TIER 02 // DIAGNOSTIC & SEO TOOLING',
+            value: 'Screaming Frog · Google Search Console · Ahrefs · SEMrush',
+          },
+          tier3: {
+            label: 'TIER 03 // DIAGNOSTIC OUTPUT',
+            value: 'Crawl Fixes · Canonical Health · Audit Reports',
+          },
+        },
       },
       tier3: {
         detailCode: 'TIER 03 // SEARCH HEALTH & VISIBILITY',
@@ -86,7 +140,25 @@ export const schematicCapabilities = [
         value: 'Clean Indexing · Authority · Organic Search Readiness',
         summary: 'Supports crawl-ready technical architecture, structured metadata, backlink profile health, and ongoing organic search visibility across client websites.',
         bullets: ['Clean Index Coverage', 'Backlink Profile Monitoring', 'Technical Issue Resolution', 'Organic Visibility Support'],
-        sourceNote: 'SEO capabilities are based on documented SEO knowledge, technical optimization practices, website audits, and supplied project information. No unverified client outcomes or performance figures are implied.',
+        sourceNote: 'Search health and organic visibility readiness reflect structured technical SEO workflows and ongoing site monitoring without claiming unverified ranking outcomes.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // RESOLVED AUDIT SIGNALS',
+            value: 'Fixed Redirects, Canonicals & Meta Structure',
+          },
+          constraint: {
+            label: 'VALIDATION TARGET',
+            value: 'Index Coverage, Site Hygiene & Crawl Health',
+          },
+          tier2: {
+            label: 'TIER 02 // VERIFICATION & MONITORING',
+            value: 'Google Search Console · SEMrush · Crawl Checks',
+          },
+          tier3: {
+            label: 'TIER 03 // SEARCH HEALTH & VISIBILITY',
+            value: 'Clean Indexing · Authority · Organic Search Readiness',
+          },
+        },
       },
     },
   },
@@ -103,7 +175,25 @@ export const schematicCapabilities = [
         value: 'Keyword Research & Competitor Analysis',
         summary: 'Identifies target keywords based on search intent, search volume, competition, and business goals while analyzing competitor rankings, backlink profiles, and content strategies.',
         bullets: ['Keyword Research', 'Search Intent Mapping', 'Competitor Benchmarking', 'Backlink Gap Review'],
-        sourceNote: 'Organic growth capabilities reflect search optimization, content analysis, keyword research, and organic performance evaluation. No unverified traffic growth or ranking improvements are claimed.',
+        sourceNote: 'Keyword research and competitor analysis inputs reflect documented search intent mapping and benchmarking across client websites.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // RESEARCH & INTENT INPUT',
+            value: 'Keyword Research & Competitor Analysis',
+          },
+          constraint: {
+            label: 'RESEARCH SCOPE',
+            value: 'Search Volume, Competition & Backlink Gaps',
+          },
+          tier2: {
+            label: 'TIER 02 // KEYWORD & COMPETITOR TOOLING',
+            value: 'Google Keyword Planner · SEMrush · Ahrefs',
+          },
+          tier3: {
+            label: 'TIER 03 // TARGETING BLUEPRINT',
+            value: 'Intent-Mapped Keywords · Content Opportunities',
+          },
+        },
       },
       constraint: {
         detailCode: '02 // OPTIMIZATION FOCUS',
@@ -112,6 +202,24 @@ export const schematicCapabilities = [
         summary: 'Maps high-relevance keywords by search intent, volume, and competition alongside competitor backlink and content benchmarking, tracked through GA4, Google Tag Manager, and Search Console.',
         bullets: ['Keyword Research', 'Competitor Analysis', 'Content Strategy Alignment', 'Search Performance Tracking'],
         sourceNote: 'Organic growth capabilities reflect search optimization, content analysis, keyword research, and organic performance evaluation. No unverified traffic growth or ranking improvements are claimed.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // RESEARCH & INTENT INPUT',
+            value: 'Keyword Research & Competitor Analysis',
+          },
+          constraint: {
+            label: 'OPTIMIZATION FOCUS',
+            value: 'Search Intent, Content Gaps & Rankings',
+          },
+          tier2: {
+            label: 'TIER 02 // ANALYTICS & MEASUREMENT STACK',
+            value: 'GA4 · Google Tag Manager · Keyword Planner · GSC',
+          },
+          tier3: {
+            label: 'TIER 03 // ORGANIC PERFORMANCE',
+            value: 'Data-Driven Content Strategy · Traffic Analysis',
+          },
+        },
       },
       tier2: {
         detailCode: 'TIER 02 // ANALYTICS & MEASUREMENT STACK',
@@ -119,7 +227,25 @@ export const schematicCapabilities = [
         value: 'GA4 · Google Tag Manager · Keyword Planner · GSC',
         summary: 'Tracks organic traffic, search impressions, keyword rankings, and tag configurations across Google Analytics 4, Google Tag Manager, Google Keyword Planner, and Search Console.',
         bullets: ['Google Analytics 4', 'Google Tag Manager', 'Google Keyword Planner', 'Google Search Console'],
-        sourceNote: 'Measurement stack reflects the analytics and reporting tools documented across ARD Web Solution and Clavis Technologies.',
+        sourceNote: 'Measurement stack reflects Google Analytics 4, Google Tag Manager, Google Keyword Planner, and Search Console documented across ARD Web Solution and Clavis Technologies.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // TELEMETRY & TRACKING SIGNALS',
+            value: 'Search Impressions, Clicks & User Events',
+          },
+          constraint: {
+            label: 'MEASUREMENT SCOPE',
+            value: 'Tag Setup, Funnel Events & Query Trends',
+          },
+          tier2: {
+            label: 'TIER 02 // ANALYTICS & MEASUREMENT STACK',
+            value: 'GA4 · Google Tag Manager · Keyword Planner · GSC',
+          },
+          tier3: {
+            label: 'TIER 03 // ACTIONABLE INSIGHTS',
+            value: 'Traffic Evaluation · Ranking & Page Reports',
+          },
+        },
       },
       tier3: {
         detailCode: 'TIER 03 // ORGANIC PERFORMANCE',
@@ -127,7 +253,25 @@ export const schematicCapabilities = [
         value: 'Data-Driven Content Strategy · Traffic Analysis',
         summary: 'Guides ongoing content optimization, directory and business listing visibility, and structured organic search reporting for domestic and international clients.',
         bullets: ['SEO Performance Analysis', 'Content Optimization', 'Directory & Business Listings', 'Client Reporting'],
-        sourceNote: 'Organic growth capabilities reflect search optimization, content analysis, keyword research, and organic performance evaluation. No unverified traffic growth or ranking improvements are claimed.',
+        sourceNote: 'Organic performance and content strategy outputs reflect documented SEO reporting, content optimization, and listing management for domestic and international clients.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // CONTENT & LISTING SIGNALS',
+            value: 'Editorial Gaps, Meta Copy & Local Listings',
+          },
+          constraint: {
+            label: 'DELIVERY OBJECTIVE',
+            value: 'Search Relevance, Visibility & Client Clarity',
+          },
+          tier2: {
+            label: 'TIER 02 // OPTIMIZATION WORKFLOW',
+            value: 'GA4 Reviews · Content Updates · Directory Listings',
+          },
+          tier3: {
+            label: 'TIER 03 // ORGANIC PERFORMANCE',
+            value: 'Data-Driven Content Strategy · Traffic Analysis',
+          },
+        },
       },
     },
   },
@@ -144,7 +288,25 @@ export const schematicCapabilities = [
         value: 'Frontend Interfaces, APIs & Database Workflows',
         summary: 'Develops responsive user interfaces, single-page applications, and admin panels while integrating APIs and supporting database-backed application workflows.',
         bullets: ['Frontend Development', 'API Integration', 'Database Foundations', 'Responsive UI Design'],
-        sourceNote: 'Software development capabilities reflect frontend and backend integration, application engineering, and the supplied project information. No unverified production deployments are implied.',
+        sourceNote: 'Application and UI inputs reflect documented React.js, Angular, API integration, and database workflow responsibilities.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // APPLICATION & UI INPUT',
+            value: 'Frontend Interfaces, APIs & Database Workflows',
+          },
+          constraint: {
+            label: 'ARCHITECTURE FOCUS',
+            value: 'Component Structure, Routing & Data Flow',
+          },
+          tier2: {
+            label: 'TIER 02 // UI & INTEGRATION LAYER',
+            value: 'React.js · Angular · HTML5 · CSS3 · Postman',
+          },
+          tier3: {
+            label: 'TIER 03 // INTERFACE FOUNDATION',
+            value: 'Modular Components · Verified API Payloads',
+          },
+        },
       },
       constraint: {
         detailCode: '03 // ENGINEERING SCOPE',
@@ -153,6 +315,24 @@ export const schematicCapabilities = [
         summary: 'Covers building responsive SPAs and admin panels in Angular, React.js, Next.js, and TypeScript, integrating REST APIs with backend teams, debugging defects, and maintaining database-backed modules.',
         bullets: ['Frontend Development', 'API Integration & Postman', 'Bug Fixing & Stability', 'Database Foundations (MySQL)'],
         sourceNote: 'Software development capabilities reflect frontend and backend integration, application engineering, and the supplied project information. No unverified production deployments are implied.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // APPLICATION & UI INPUT',
+            value: 'Frontend Interfaces, APIs & Database Workflows',
+          },
+          constraint: {
+            label: 'ENGINEERING SCOPE',
+            value: 'Responsive UI, Stability & Cross-Team Delivery',
+          },
+          tier2: {
+            label: 'TIER 02 // FRAMEWORKS, APIS & DATA STACK',
+            value: 'Angular · React.js · Next.js · TypeScript · MySQL · Git',
+          },
+          tier3: {
+            label: 'TIER 03 // PRODUCTION WEB DELIVERY',
+            value: 'Responsive SPAs · Admin Panels · Reliable Releases',
+          },
+        },
       },
       tier2: {
         detailCode: 'TIER 02 // FRAMEWORKS, APIS & DATA STACK',
@@ -160,7 +340,25 @@ export const schematicCapabilities = [
         value: 'Angular · React.js · Next.js · TypeScript · MySQL · Git',
         summary: 'Combines modern JavaScript frameworks (Angular, React.js, Next.js, TypeScript, ES6, HTML5, CSS3, Bootstrap) with MySQL, Git, Postman, and JIRA workflows.',
         bullets: ['Angular & React.js', 'Next.js & TypeScript', 'MySQL & REST APIs', 'Git, Postman & JIRA'],
-        sourceNote: 'Technology stack reflects the frontend frameworks, web technologies, database tools, and development utilities listed in the supplied resume.',
+        sourceNote: 'Technology stack reflects Angular, React.js, Next.js, TypeScript, MySQL, Git, Postman, and JIRA listed in the supplied resume.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // CODEBASE & DATA INPUTS',
+            value: 'TypeScript Modules, State & SQL Schemas',
+          },
+          constraint: {
+            label: 'STACK STANDARDS',
+            value: 'Maintainable Code, API Contracts & Git Flow',
+          },
+          tier2: {
+            label: 'TIER 02 // FRAMEWORKS, APIS & DATA STACK',
+            value: 'Angular · React.js · Next.js · TypeScript · MySQL · Git',
+          },
+          tier3: {
+            label: 'TIER 03 // ENGINEERING OUTPUT',
+            value: 'Typed Frontend Builds · Tracked JIRA Releases',
+          },
+        },
       },
       tier3: {
         detailCode: 'TIER 03 // PRODUCTION WEB DELIVERY',
@@ -168,7 +366,25 @@ export const schematicCapabilities = [
         value: 'Responsive SPAs · Admin Panels · Reliable Releases',
         summary: 'Delivers tested, stable web applications—including the Unlimits Admin Panel, Whiteboard Admin Panel, EllaXestate, Clavisign, HiringScout.ai, and Zevriko—through close cross-team collaboration.',
         bullets: ['Admin Panels & Portals', 'Cross-Team Collaboration', 'Code Optimization', 'Debugging & QA'],
-        sourceNote: 'Software development capabilities reflect frontend and backend integration, application engineering, and the supplied project information. No unverified production deployments are implied.',
+        sourceNote: 'Web delivery scope reflects documented projects including Unlimits Admin Panel, Whiteboard Admin Panel, EllaXestate, Clavisign, HiringScout.ai, and Zevriko.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // FEATURE & QA REQUIREMENTS',
+            value: 'UI Specifications, Defect Fixes & Viewport Views',
+          },
+          constraint: {
+            label: 'RELEASE CRITERIA',
+            value: 'Cross-Browser Stability & Team Sign-Off',
+          },
+          tier2: {
+            label: 'TIER 02 // VERIFICATION & HANDOFF',
+            value: 'Debugging · API Verification · Backend Sync',
+          },
+          tier3: {
+            label: 'TIER 03 // PRODUCTION WEB DELIVERY',
+            value: 'Responsive SPAs · Admin Panels · Reliable Releases',
+          },
+        },
       },
     },
   },
@@ -185,7 +401,25 @@ export const schematicCapabilities = [
         value: 'Business Forms, Change Requests & Data Rules',
         summary: 'Gathers functional change requests and business reporting requirements to design, modify, and maintain database-driven enterprise forms and operational workflows.',
         bullets: ['Business Forms', 'Change-Request Analysis', 'Data Management Rules', 'Requirement Alignment'],
-        sourceNote: 'ERP capabilities reflect business process workflows, form development, data handling, reporting, and application functionality. No unverified enterprise implementations are implied.',
+        sourceNote: 'Enterprise form and change-request inputs reflect documented requirement gathering and workflow maintenance across ERP modules.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // ENTERPRISE & DATA INPUT',
+            value: 'Business Forms, Change Requests & Data Rules',
+          },
+          constraint: {
+            label: 'REQUIREMENT SCOPE',
+            value: 'Screen Logic, Field Rules & Process Alignment',
+          },
+          tier2: {
+            label: 'TIER 02 // FORM & DATA IMPLEMENTATION',
+            value: 'Oracle Forms · SQL Queries · Validation Triggers',
+          },
+          tier3: {
+            label: 'TIER 03 // FORM READY STATE',
+            value: 'Tested Input Screens · Consistent Data Capture',
+          },
+        },
       },
       constraint: {
         detailCode: '04 // OPERATIONAL SCOPE',
@@ -194,6 +428,24 @@ export const schematicCapabilities = [
         summary: 'Focuses on Oracle D2K (10g/11g) Forms and Reports development, SQL and PL/SQL query logic, functional change-request analysis, and collaborative unit testing for Newton-ERP and enterprise clients.',
         bullets: ['Oracle Forms & Reports', 'SQL & PL/SQL', 'Change Requests', 'Unit Testing'],
         sourceNote: 'ERP capabilities reflect business process workflows, form development, data handling, reporting, and application functionality. No unverified enterprise implementations are implied.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // ENTERPRISE & DATA INPUT',
+            value: 'Business Forms, Change Requests & Data Rules',
+          },
+          constraint: {
+            label: 'OPERATIONAL SCOPE',
+            value: 'Functional Workflows, Validation & Unit Testing',
+          },
+          tier2: {
+            label: 'TIER 02 // ORACLE D2K & DATABASE LAYER',
+            value: 'Oracle D2K (10g/11g) · Forms · Reports · SQL · PL/SQL',
+          },
+          tier3: {
+            label: 'TIER 03 // ENTERPRISE REPORTING',
+            value: 'Customized Business Reports · ERP Workflows',
+          },
+        },
       },
       tier2: {
         detailCode: 'TIER 02 // ORACLE D2K & DATABASE LAYER',
@@ -201,7 +453,25 @@ export const schematicCapabilities = [
         value: 'Oracle D2K (10g/11g) · Forms · Reports · SQL · PL/SQL',
         summary: 'Implements database applications, customized forms, and business analysis reports using Oracle D2K (10g/11g), Oracle Forms, Oracle Reports, SQL, and PL/SQL.',
         bullets: ['Oracle D2K (10g/11g)', 'Oracle Forms', 'Oracle Reports', 'SQL & PL/SQL Queries'],
-        sourceNote: 'ERP technology stack reflects documented work at SKS Ispat & Power Ltd. and Nippon Data System Pvt. Ltd., alongside Oracle Certification.',
+        sourceNote: 'ERP technology stack reflects documented work with Oracle D2K (10g/11g), Forms, Reports, SQL, and PL/SQL at SKS Ispat & Power Ltd. and Nippon Data System Pvt. Ltd.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // SCHEMA & MODULE INPUTS',
+            value: 'Relational Tables, Views & Change Specs',
+          },
+          constraint: {
+            label: 'DATABASE FOCUS',
+            value: 'Query Accuracy, Triggers & Form-Report Sync',
+          },
+          tier2: {
+            label: 'TIER 02 // ORACLE D2K & DATABASE LAYER',
+            value: 'Oracle D2K (10g/11g) · Forms · Reports · SQL · PL/SQL',
+          },
+          tier3: {
+            label: 'TIER 03 // MODULE RELIABILITY',
+            value: 'Validated PL/SQL Routines · Custom D2K Modules',
+          },
+        },
       },
       tier3: {
         detailCode: 'TIER 03 // ENTERPRISE REPORTING',
@@ -209,7 +479,25 @@ export const schematicCapabilities = [
         value: 'Customized Business Reports · ERP Workflows',
         summary: 'Delivers customized operational and business analysis reports across Newton-ERP and client ERP projects such as Bala-Ji Action Tesa, FCML, and Lazar India.',
         bullets: ['Newton-ERP Reporting', 'Client ERP Modifications', 'Functional Unit Testing', 'Verified Delivery'],
-        sourceNote: 'ERP capabilities reflect business process workflows, form development, data handling, reporting, and application functionality. No unverified enterprise implementations are implied.',
+        sourceNote: 'Enterprise reporting scope reflects documented Newton-ERP customization and functional unit testing workflows. No unverified production outcomes are implied.',
+        schematic: {
+          tier1: {
+            label: 'TIER 01 // REPORTING & CLIENT INPUTS',
+            value: 'Newton-ERP & Client Operational Requirements',
+          },
+          constraint: {
+            label: 'DELIVERY VALIDATION',
+            value: 'Functional Unit Testing & Stakeholder Review',
+          },
+          tier2: {
+            label: 'TIER 02 // REPORT & WORKFLOW BUILD',
+            value: 'Oracle Reports · SQL Aggregations · QA Checks',
+          },
+          tier3: {
+            label: 'TIER 03 // ENTERPRISE REPORTING',
+            value: 'Customized Business Reports · ERP Workflows',
+          },
+        },
       },
     },
   },

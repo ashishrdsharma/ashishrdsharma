@@ -8,6 +8,7 @@ export default function CapabilityMap() {
 
   const activeCapability = schematicCapabilities[selectedCapability] ?? schematicCapabilities[0];
   const activeNode = activeCapability.nodes[selectedNode] ?? activeCapability.nodes.constraint;
+  const schematicView = activeNode.schematic;
 
   const handleCapabilitySelect = (index) => {
     setSelectedCapability(index);
@@ -43,7 +44,7 @@ export default function CapabilityMap() {
         })}
       </div>
 
-      <div className="system-schematic" key={`schematic-${activeCapability.id}`}>
+      <div className="system-schematic" key={`schematic-${activeCapability.id}-${selectedNode}`}>
         <div className="schematic-top-row">
           <button
             className={`schematic-box is-tier1${selectedNode === 'tier1' ? ' is-active' : ''}`}
@@ -52,8 +53,8 @@ export default function CapabilityMap() {
             aria-controls="scope-detail-panel"
             onClick={() => handleNodeSelect('tier1')}
           >
-            <span className="schematic-box-label">{activeCapability.nodes.tier1.label}</span>
-            <strong>{activeCapability.nodes.tier1.value}</strong>
+            <span className="schematic-box-label">{schematicView.tier1.label}</span>
+            <strong>{schematicView.tier1.value}</strong>
           </button>
           <button
             className={`schematic-box is-constraint${selectedNode === 'constraint' ? ' is-active' : ''}`}
@@ -62,8 +63,8 @@ export default function CapabilityMap() {
             aria-controls="scope-detail-panel"
             onClick={() => handleNodeSelect('constraint')}
           >
-            <span className="schematic-box-label">{activeCapability.nodes.constraint.label}</span>
-            <strong>{activeCapability.nodes.constraint.value}</strong>
+            <span className="schematic-box-label">{schematicView.constraint.label}</span>
+            <strong>{schematicView.constraint.value}</strong>
           </button>
         </div>
 
@@ -83,8 +84,8 @@ export default function CapabilityMap() {
           onClick={() => handleNodeSelect('tier2')}
         >
           <span className="schematic-box-copy">
-            <span className="schematic-box-label">{activeCapability.nodes.tier2.label}</span>
-            <strong>{activeCapability.nodes.tier2.value}</strong>
+            <span className="schematic-box-label">{schematicView.tier2.label}</span>
+            <strong>{schematicView.tier2.value}</strong>
           </span>
           <span className="schematic-indicator-dot" aria-hidden="true" />
         </button>
@@ -98,8 +99,8 @@ export default function CapabilityMap() {
           aria-controls="scope-detail-panel"
           onClick={() => handleNodeSelect('tier3')}
         >
-          <span className="schematic-box-label">{activeCapability.nodes.tier3.label}</span>
-          <strong>{activeCapability.nodes.tier3.value}</strong>
+          <span className="schematic-box-label">{schematicView.tier3.label}</span>
+          <strong>{schematicView.tier3.value}</strong>
         </button>
       </div>
 
