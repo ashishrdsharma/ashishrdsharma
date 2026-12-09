@@ -13,11 +13,42 @@
 
 .experience-navigation {
   display: grid;
-  max-height: none;
-  overflow: visible;
   align-content: start;
   border-right: 1px solid var(--rule-strong);
   background: var(--bg-well);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.experience-navigation::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+@media (min-width: 761px) {
+  .experience-browser {
+    align-items: start;
+    background: var(--bg-well);
+  }
+
+  .experience-navigation {
+    position: sticky;
+    top: 76px;
+    height: min(620px, calc(100vh - 104px));
+    min-height: 400px;
+    max-height: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border-right: 0;
+  }
+
+  .experience-detail-card {
+    min-height: min(620px, calc(100vh - 104px));
+    border-left: 1px solid var(--rule-strong);
+  }
 }
 
 .experience-nav-group {
@@ -393,8 +424,13 @@
   }
 
   .experience-navigation {
-    max-height: none;
-    overflow: visible;
+    position: static;
+    height: auto;
+    min-height: 0;
+    max-height: 340px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
     border-right: 0;
     border-bottom: 1px solid var(--rule-strong);
   }
@@ -404,7 +440,9 @@
   }
 
   .experience-detail-card {
+    min-height: 390px;
     padding: 18px;
+    border-left: 0;
   }
 }
 
