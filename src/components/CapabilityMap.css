@@ -26,7 +26,7 @@
   white-space: nowrap;
 }
 
-/* Level 1: 2x2 Compact Main Capability Cards */
+/* Main Capability Cards (2x2) */
 .system-panel .system-selector {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -105,12 +105,18 @@
   position: relative;
   z-index: 1;
   display: grid;
+  width: 100%;
   min-width: 0;
   padding: 9px 11px;
   align-content: center;
   gap: 3px;
   border-radius: 4px;
   background: var(--bg-surface);
+  color: var(--ink);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: box-shadow 150ms ease, border-color 150ms ease, background-color 150ms ease;
 }
 
 .system-panel .schematic-box-label {
@@ -133,9 +139,22 @@
   border: 1.5px solid var(--accent);
 }
 
+.system-panel .schematic-box.is-tier1.is-active {
+  box-shadow: inset 3px 0 0 var(--accent);
+}
+
 .system-panel .schematic-box.is-constraint {
   border: 1px solid var(--rule-strong);
   background: var(--bg-well);
+}
+
+.system-panel .schematic-box.is-constraint:hover,
+.system-panel .schematic-box.is-constraint.is-active {
+  border-color: var(--accent-blue);
+}
+
+.system-panel .schematic-box.is-constraint.is-active {
+  box-shadow: inset 3px 0 0 var(--accent-blue);
 }
 
 .system-panel .schematic-box.is-tier2 {
@@ -144,6 +163,10 @@
   justify-content: space-between;
   gap: 10px;
   border: 1.5px solid var(--accent-blue);
+}
+
+.system-panel .schematic-box.is-tier2.is-active {
+  box-shadow: inset 3px 0 0 var(--accent-blue);
 }
 
 .system-panel .schematic-box-copy {
@@ -166,6 +189,10 @@
 
 .system-panel .schematic-box.is-tier3 {
   border: 1.5px solid var(--accent-green);
+}
+
+.system-panel .schematic-box.is-tier3.is-active {
+  box-shadow: inset 3px 0 0 var(--accent-green);
 }
 
 .system-panel .schematic-box.is-tier3 .schematic-box-label {
@@ -212,74 +239,9 @@
   height: 14px;
 }
 
-/* Level 2: Interactive Scope Parameters + Detail Panel */
-.system-panel .scope-section {
-  margin-top: 10px;
-}
-
-.system-panel .scope-selector {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  grid-auto-rows: 1fr;
-  gap: 6px;
-}
-
-.system-panel .scope-option {
-  display: grid;
-  min-width: 0;
-  padding: 7px 9px;
-  align-content: start;
-  gap: 2px;
-  border: 1px solid var(--rule);
-  border-radius: 3px;
-  background: var(--bg-surface);
-  color: var(--ink);
-  text-align: left;
-  transition: border-color 150ms ease, box-shadow 150ms ease, background-color 150ms ease;
-}
-
-.system-panel .scope-option:hover,
-.system-panel .scope-option.is-selected {
-  border-color: var(--accent-blue);
-}
-
-.system-panel .scope-option.is-selected {
-  box-shadow: inset 3px 0 0 var(--accent-blue);
-  background: var(--bg-surface);
-}
-
-.system-panel .scope-option-head {
-  display: flex;
-  align-items: baseline;
-  gap: 6px;
-}
-
-.system-panel .scope-option-number {
-  color: var(--ink-muted);
-  font: 600 0.56rem/1.2 var(--font-mono);
-}
-
-.system-panel .scope-option.is-selected .scope-option-number {
-  color: var(--accent-blue);
-}
-
-.system-panel .scope-option-label {
-  color: var(--ink-muted);
-  font: 600 0.56rem/1.2 var(--font-mono);
-  letter-spacing: 0.045em;
-}
-
-.system-panel .scope-option.is-selected .scope-option-label {
-  color: var(--accent-blue);
-}
-
-.system-panel .scope-option-value {
-  color: var(--ink);
-  font: 600 0.69rem/1.3 var(--font-sans);
-}
-
+/* Detailed Information Panel */
 .system-panel .scope-detail {
-  margin-top: 8px;
+  margin-top: 10px;
   padding: 10px 12px;
   border: 1px solid var(--rule-strong);
   border-left: 3px solid var(--accent-blue);
@@ -311,22 +273,30 @@
   line-height: 1.45;
 }
 
-.system-panel .scope-deliverables {
-  display: flex;
+.system-panel .scope-bullets {
+  display: grid;
   margin: 8px 0 0;
   padding: 0;
-  flex-wrap: wrap;
-  gap: 5px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px 14px;
   list-style: none;
 }
 
-.system-panel .scope-deliverables li {
-  padding: 2px 6px;
-  border: 1px solid var(--rule);
-  border-radius: 2px;
-  background: var(--bg-well);
-  color: var(--ink-secondary);
-  font: 500 0.61rem/1.3 var(--font-mono);
+.system-panel .scope-bullets li {
+  position: relative;
+  padding-left: 11px;
+  color: var(--ink);
+  font: 500 0.7rem/1.38 var(--font-sans);
+}
+
+.system-panel .scope-bullets li::before {
+  content: '';
+  position: absolute;
+  top: 0.48em;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  background: var(--accent-blue);
 }
 
 /* Source Note */
@@ -363,7 +333,7 @@
 
 @media (max-width: 520px) {
   .system-panel .system-selector,
-  .system-panel .scope-selector,
+  .system-panel .scope-bullets,
   .system-panel .schematic-top-row {
     grid-template-columns: minmax(0, 1fr);
   }
