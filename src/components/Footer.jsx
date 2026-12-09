@@ -8,7 +8,7 @@ export default function Footer() {
         <a href={`mailto:${profile.email}`}>Email</a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
         <a href={profile.resume} download="Ashish-Sharma-Resume.pdf">Download CV ↓</a>
-        <button type="button" onClick={() => window.print()}>Print CV</button>
+        <a href={profile.resume} target="_blank" rel="noopener noreferrer">Print CV</a>
       </nav>
     </footer>
   );

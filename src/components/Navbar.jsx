@@ -81,10 +81,16 @@ export default function Navbar() {
               <span aria-hidden="true">{theme === 'light' ? '☼' : '◐'}</span>
               <span>{theme === 'light' ? 'Slate' : 'Light'}</span>
             </button>
-            <button className="print-link print-button" type="button" onClick={() => { closeMenu(); window.print(); }}>
+            <a
+              className="print-link print-button"
+              href={profile.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={closeMenu}
+            >
               <span aria-hidden="true">▤</span>
               <span>Print CV</span>
-            </button>
+            </a>
           </div>
         </nav>
       </div>

@@ -29,7 +29,7 @@ export default function Contact() {
       </div>
       <div className="contact-actions">
         <a className="button button-primary" href={profile.resume} download="Ashish-Sharma-Resume.pdf">Download CV</a>
-        <button className="button button-secondary" type="button" onClick={() => window.print()}>Print CV</button>
+        <a className="button button-secondary" href={profile.resume} target="_blank" rel="noopener noreferrer">Print CV</a>
       </div>
     </section>
   );

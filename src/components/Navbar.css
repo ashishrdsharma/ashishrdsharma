@@ -115,6 +115,7 @@ html {
   border-color: var(--button-bg);
   background: var(--button-bg);
   color: var(--button-ink);
+  text-decoration: none;
 }
 
 .title-rail .print-button:hover,
