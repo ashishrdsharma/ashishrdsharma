@@ -11,11 +11,21 @@
   background: var(--bg-surface);
 }
 
-.experience-navigation {
-  display: grid;
-  align-content: start;
+.experience-sidebar {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
   border-right: 1px solid var(--rule-strong);
   background: var(--bg-well);
+}
+
+.experience-navigation {
+  display: grid;
+  flex: 1 1 auto;
+  min-height: 0;
+  align-content: start;
+  background: var(--bg-well);
+  touch-action: pan-y;
   scrollbar-width: none;
   -ms-overflow-style: none;
   -webkit-overflow-scrolling: touch;
@@ -33,16 +43,21 @@
     background: var(--bg-well);
   }
 
-  .experience-navigation {
+  .experience-sidebar {
     position: sticky;
     top: 76px;
     height: min(620px, calc(100vh - 104px));
     min-height: 400px;
+    border-right: 0;
+    overflow: hidden;
+  }
+
+  .experience-navigation {
+    height: 100%;
     max-height: none;
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    border-right: 0;
   }
 
   .experience-detail-card {
@@ -276,6 +291,11 @@
   margin-top: 8px;
 }
 
+.experience-detail-card .role-tags span {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
 .experience-detail-card .role-projects {
   margin-top: 7px;
 }
@@ -423,8 +443,15 @@
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .experience-navigation {
+  .experience-sidebar {
     position: static;
+    height: auto;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--rule-strong);
+  }
+
+  .experience-navigation {
     height: auto;
     min-height: 0;
     max-height: 340px;
@@ -432,7 +459,6 @@
     overflow-y: auto;
     overscroll-behavior: contain;
     border-right: 0;
-    border-bottom: 1px solid var(--rule-strong);
   }
 
   .experience-nav-button {

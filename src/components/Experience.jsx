@@ -5,7 +5,7 @@ import SectionHeading from './ui/SectionHeading';
 
 const formatDuration = (duration) => duration.replace(' - ', ' – ');
 
-function CompanyMark({ entry, loading = 'lazy' }) {
+function CompanyMark({ entry, loading = 'eager' }) {
   if (!entry.logo) {
     return <span className="company-mark company-mark-text" aria-hidden="true">{entry.company.split(/\s+/).map((word) => word[0]).slice(0, 2).join('')}</span>;
   }
@@ -226,23 +226,25 @@ export default function Experience() {
         <div className="career-column">
           <h3 className="subsection-label">PROFESSIONAL EXPERIENCE</h3>
           <div className="experience-browser">
-            <nav className="experience-navigation" aria-label="Professional experience and internship">
-              <ExperienceNavGroup
-                label="EMPLOYMENT"
-                entries={regularExperience}
-                selectedCompany={selectedCompany}
-                onSelect={handleSelectCompany}
-              />
-              {internshipExperience.length > 0 && (
+            <aside className="experience-sidebar" aria-label="Professional experience and internship list">
+              <nav className="experience-navigation" aria-label="Professional experience and internship">
                 <ExperienceNavGroup
-                  label="INTERNSHIP"
-                  entries={internshipExperience}
+                  label="EMPLOYMENT"
+                  entries={regularExperience}
                   selectedCompany={selectedCompany}
                   onSelect={handleSelectCompany}
-                  isInternshipGroup
                 />
-              )}
-            </nav>
+                {internshipExperience.length > 0 && (
+                  <ExperienceNavGroup
+                    label="INTERNSHIP"
+                    entries={internshipExperience}
+                    selectedCompany={selectedCompany}
+                    onSelect={handleSelectCompany}
+                    isInternshipGroup
+                  />
+                )}
+              </nav>
+            </aside>
             <ExperienceDetails
               entry={selectedExperience}
               expandedRoleIndex={expandedRoleIndex}

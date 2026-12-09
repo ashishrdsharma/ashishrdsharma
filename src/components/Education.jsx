@@ -22,7 +22,7 @@ export default function Education() {
                   alt="Veer Bahadur Singh Purvanchal University logo"
                   width="52"
                   height="52"
-                  loading="lazy"
+                  loading="eager"
                 />
               ) : (
                 <span className="academic-marker" aria-hidden="true">BCA</span>
