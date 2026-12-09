@@ -12,10 +12,10 @@ function CompanyMark({ entry, loading = 'lazy' }) {
   return <img className="company-mark" src={entry.logo} alt="" loading={loading} />;
 }
 
-function ExperienceRole({ role, index, isExpanded, onToggle }) {
+function ExperienceRole({ role, index, idPrefix = 'experience', isExpanded, onToggle }) {
   const projectReferences = role.projectReferences ?? role.projects;
-  const toggleId = `experience-role-toggle-${index}`;
-  const detailsId = `experience-role-details-${index}`;
+  const toggleId = `${idPrefix}-role-toggle-${index}`;
+  const detailsId = `${idPrefix}-role-details-${index}`;
 
   return (
     <article className={`experience-role-card${isExpanded ? ' is-expanded' : ''}`}>
@@ -104,6 +104,7 @@ function ExperienceRole({ role, index, isExpanded, onToggle }) {
 }
 
 function ExperienceDetails({ entry, expandedRoleIndex, onRoleToggle }) {
+  const isInternship = entry.category === 'internship';
   const companyDuration = entry.duration ?? entry.roles[0].duration;
   const employment = entry.employmentType
     ?? `${entry.roles[0].role.includes('(Freelancer)') ? 'Freelance' : 'Type not specified'} · ${formatDuration(companyDuration)}`;
@@ -114,7 +115,7 @@ function ExperienceDetails({ entry, expandedRoleIndex, onRoleToggle }) {
         <div className="experience-company-heading">
           <CompanyMark entry={entry} loading="eager" />
           <div>
-            <span className="section-code">EMPLOYMENT RECORD</span>
+            <span className="section-code">{isInternship ? 'INTERNSHIP RECORD' : 'EMPLOYMENT RECORD'}</span>
             <h4>{entry.company}</h4>
             {entry.linkedin && (
               <a className="company-profile-link" href={entry.linkedin} target="_blank" rel="noopener noreferrer">
@@ -128,7 +129,7 @@ function ExperienceDetails({ entry, expandedRoleIndex, onRoleToggle }) {
 
       <div className="experience-facts">
         <div>
-          <span className="micro-label">EMPLOYMENT</span>
+          <span className="micro-label">{isInternship ? 'CATEGORY' : 'EMPLOYMENT'}</span>
           <strong>{employment}</strong>
         </div>
         <div>
@@ -143,6 +144,7 @@ function ExperienceDetails({ entry, expandedRoleIndex, onRoleToggle }) {
             key={`${entry.company}-${role.role}`}
             role={role}
             index={index}
+            idPrefix={isInternship ? 'internship' : 'experience'}
             isExpanded={expandedRoleIndex === index}
             onToggle={() => onRoleToggle(index)}
           />
@@ -152,17 +154,21 @@ function ExperienceDetails({ entry, expandedRoleIndex, onRoleToggle }) {
   );
 }
 
+const professionalExperience = experience.filter((entry) => entry.category !== 'internship');
+const internshipExperience = experience.filter((entry) => entry.category === 'internship');
+
 export default function Experience() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [expandedRoleIndex, setExpandedRoleIndex] = useState(0);
-  const selectedExperience = experience[selectedIndex] ?? experience[0];
+  const [expandedInternshipRoleIndex, setExpandedInternshipRoleIndex] = useState(0);
+  const selectedExperience = professionalExperience[selectedIndex] ?? professionalExperience[0];
 
   return (
     <section id="career" className="content-section anchor-section career-section" aria-labelledby="career-title">
       <SectionHeading
         code="SECTION 02 // CHRONOLOGY & PEDIGREE"
-        title="Career Progression"
-        description="Select a professional experience to view its documented role details."
+        title="Career Progression and Internship"
+        description="Select a professional experience or review documented internship details."
         id="career-title"
       />
       <div className="career-experience-layout">
@@ -170,7 +176,7 @@ export default function Experience() {
           <h3 className="subsection-label">PROFESSIONAL EXPERIENCE</h3>
           <div className="experience-browser">
             <nav className="experience-navigation" aria-label="Professional experience">
-              {experience.map((entry, index) => {
+              {professionalExperience.map((entry, index) => {
                 const isSelected = selectedIndex === index;
                 const companyDuration = entry.employmentType
                   ?? formatDuration(entry.duration ?? entry.roles[0].duration);
@@ -205,6 +211,23 @@ export default function Experience() {
             />
           </div>
         </div>
+
+        {internshipExperience.length > 0 && (
+          <div className="career-internship-block">
+            <h3 className="subsection-label">INTERNSHIP</h3>
+            <div className="internship-list">
+              {internshipExperience.map((entry) => (
+                <div className="internship-card-wrap" key={entry.company}>
+                  <ExperienceDetails
+                    entry={entry}
+                    expandedRoleIndex={expandedInternshipRoleIndex}
+                    onRoleToggle={(index) => setExpandedInternshipRoleIndex((current) => current === index ? null : index)}
+                  />
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

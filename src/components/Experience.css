@@ -124,6 +124,8 @@
 
 .experience-company-heading .company-mark {
   flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
 }
 
 .experience-company-heading h4 {
@@ -328,6 +330,20 @@
   font-size: 0.64rem;
 }
 
+.career-internship-block {
+  margin-top: 28px;
+}
+
+.internship-list {
+  display: grid;
+  gap: 16px;
+}
+
+.internship-card-wrap {
+  border: 1px solid var(--rule-strong);
+  background: var(--bg-surface);
+}
+
 @media (max-width: 760px) {
   .experience-role-position-row {
     flex-wrap: wrap;
@@ -386,8 +402,14 @@
     padding: 13px;
   }
 
+  .experience-company-heading .company-mark {
+    flex: 0 0 38px;
+    width: 38px;
+    height: 38px;
+  }
+
   .experience-detail-header > .experience-duration {
-    margin-left: 58px;
+    margin-left: 50px;
   }
 
   .experience-facts > div {

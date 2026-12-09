@@ -138,7 +138,20 @@ export const developmentProjects = [
 export const erpProjects = [
   { id: 'action-tesa', name: 'Action Tesa', url: 'https://www.actiontesa.com', urlVerified: false, industry: 'Not verified in supplied project details', scope: 'Project reference supplied; individual contribution details were not provided.' },
   { id: 'lazer-india', name: 'Lazer India', url: 'https://lazerindia.com', industry: 'Not verified in supplied project details', scope: 'Project reference supplied; individual contribution details were not provided.' },
-  { id: 'newton-erp', name: 'Newton-ERP', url: null, industry: 'Enterprise application reference', scope: 'The resume identifies Newton-ERP under SKS Ispat & Power Ltd. and describes Oracle D2K report development and customization.', role: 'Oracle D2K report development and customization', technologies: ['Oracle D2K', 'Oracle Forms', 'Oracle Reports', 'SQL', 'PL/SQL'] },
+  {
+    id: 'newton-erp',
+    name: 'Newton-ERP',
+    url: 'https://nippondata.com/',
+    industry: 'Manufacturing & Enterprise ERP',
+    scope: 'Newton ERP is an enterprise resource planning solution by Nippon Data Systems designed to unify core operations across manufacturing, finance and accounting, inventory and supply chain management, procurement, sales, and production planning. In the documented engagement at SKS Ispat & Power Ltd., work focused on Oracle D2K report development and customization to support business reporting requirements.',
+    role: 'Software Developer — Oracle D2K report development and customization',
+    responsibilities: [
+      'Developed and customized Oracle D2K reports for Newton ERP operational and business workflows.',
+      'Analyzed functional change requests and modified reports to meet business requirements.',
+      'Worked with functional teams on requirement gathering, unit testing, and delivery.',
+    ],
+    technologies: ['Oracle D2K', 'Oracle Forms', 'Oracle Reports', 'SQL', 'PL/SQL'],
+  },
   { id: 'sks-ispat', name: 'SKS Ispat', url: 'https://www.sksispat.com', industry: 'Not verified in supplied project details', scope: 'Company project reference supplied; individual contribution details are attached only to the Newton-ERP resume entry.' },
   { id: 'balaji-action-tesa', name: 'Bala-Ji Action Tesa', url: null, industry: 'Not verified in supplied project details', scope: 'Original resume project reference; specific individual contribution details were not provided.' },
   { id: 'fcml', name: 'FCML', url: null, industry: 'Not verified in supplied project details', scope: 'Original resume project reference; specific individual contribution details were not provided.' },
@@ -146,11 +159,48 @@ export const erpProjects = [
 ];
 
 export const industries = [
-  { category: 'Travel & Commerce', sectors: ['Travel & Tourism', 'E-commerce', 'Recruitment & Job Portals'] },
-  { category: 'Digital Platforms & Enterprise', sectors: ['SaaS Platforms', 'Enterprise Applications', 'Gaming'] },
-  { category: 'Property & Finance', sectors: ['Real Estate', 'Finance & Loans'] },
-  { category: 'Health & Education', sectors: ['Medical & Healthcare', 'Hospitals', 'Education'] },
-  { category: 'Personal Services & Products', sectors: ['Adult / Mature-content Websites', 'Sexual Wellness Products', 'Escort Services'] },
+  {
+    category: 'Travel & Commerce',
+    sectors: [
+      'Travel, Tourism & Hospitality',
+      'E-commerce & Retail',
+    ],
+  },
+  {
+    category: 'Digital Platforms & Enterprise',
+    sectors: [
+      'IT, Software & Technology',
+      'Digital Media & Entertainment',
+      'Recruitment, HR & Workforce',
+    ],
+  },
+  {
+    category: 'Property & Finance',
+    sectors: [
+      'Real Estate & Construction',
+      'Banking, Finance & Insurance',
+    ],
+  },
+  {
+    category: 'Health & Education',
+    sectors: [
+      'Healthcare & Medical',
+      'Education & Learning',
+    ],
+  },
+  {
+    category: 'Industrial & Mobility',
+    sectors: [
+      'Manufacturing & Industrial',
+      'Automotive & Transportation',
+    ],
+  },
+  {
+    category: 'Marketing & Creative Services',
+    sectors: [
+      'Marketing, Advertising & Creative',
+    ],
+  },
 ];
 
 export const experience = [
@@ -251,11 +301,15 @@ export const experience = [
   },
   {
     company: 'Markup Designs Pvt. Ltd.',
+    logo: '/markup-designs.jpg',
     location: 'Delhi',
     roles: [{ role: 'SEO Executive', duration: 'November 2016 - February 2017', responsibilities: ['SEO research and analysis.'] }],
   },
   {
     company: 'BlueNetVista Pvt. Ltd.',
+    logo: '/BlueNetvista.jpg',
+    category: 'internship',
+    employmentType: 'Internship · December 2013 – February 2014',
     location: 'Delhi',
     roles: [{
       role: 'Intern',
@@ -284,6 +338,7 @@ export const experience = [
   },
   {
     company: 'iSearch Solution Pvt. Ltd.',
+    logo: '/iSearch-Solution.jpg',
     location: 'Delhi',
     roles: [{
       role: 'SEO Executive',

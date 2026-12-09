@@ -7,7 +7,7 @@ export default function Industries() {
       <SectionHeading
         code="SECTION 04 // SECTOR EXPERIENCE"
         title="Industry experience"
-        description="Industry areas represented across the supplied project and experience brief. These categories are not assigned to specific employers."
+        description="Industry sectors covered across professional experience and projects. These sectors are not assigned to individual employers."
         id="industries-title"
       />
 

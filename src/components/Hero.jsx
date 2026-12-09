@@ -24,7 +24,7 @@ export default function Hero() {
           <div className="company-logo-strip" aria-label="Companies in documented professional experience">
             {experience.filter((entry) => entry.logo).map((entry) => (
               <span className="company-logo-frame" key={entry.company} title={entry.company}>
-                <img src={entry.logo} alt={entry.company} width="42" height="36" />
+                <img src={entry.logo} alt={entry.company} width="40" height="40" />
               </span>
             ))}
           </div>

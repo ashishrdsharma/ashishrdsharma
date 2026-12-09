@@ -32,7 +32,7 @@ export default function Education() {
         <div className="academic-profile-secondary">
           <section className="academic-block industry-block">
             <h3 className="subsection-label">INDUSTRY EXPERIENCE</h3>
-            <p className="industry-intro">Sectors listed in the supplied portfolio brief. They are not assigned to individual employers.</p>
+            <p className="industry-intro">Industry sectors covered across professional experience and projects. These sectors are not assigned to individual employers.</p>
             <div className="industry-list">
               {industries.map((group) => (
                 <div className="industry-row" key={group.category}>

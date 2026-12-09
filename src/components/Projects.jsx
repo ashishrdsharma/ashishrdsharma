@@ -4,9 +4,27 @@ import SectionHeading from './ui/SectionHeading';
 import './Projects.css';
 
 const GROUPS = [
-  { id: 'seo', label: 'SEO Projects', marker: '01', projects: seoProjects },
-  { id: 'development', label: 'Frontend & Web Development', marker: '02', projects: developmentProjects },
-  { id: 'erp', label: 'ERP & Oracle D2K', marker: '03', projects: erpProjects.slice(0, 4) },
+  {
+    id: 'seo',
+    label: 'SEO Projects',
+    marker: '01',
+    description: 'Technical, on-page, and off-page SEO campaigns across diverse client websites.',
+    projects: seoProjects,
+  },
+  {
+    id: 'development',
+    label: 'Frontend & Web Development',
+    marker: '02',
+    description: 'Responsive web applications, admin panels, and user interfaces built with modern frameworks.',
+    projects: developmentProjects,
+  },
+  {
+    id: 'erp',
+    label: 'ERP & Oracle D2K',
+    marker: '03',
+    description: 'Enterprise resource planning systems and Oracle D2K forms and report customizations.',
+    projects: erpProjects.slice(0, 4),
+  },
 ];
 
 const PROJECT_LABELS = {
@@ -118,7 +136,11 @@ export default function Projects() {
             aria-pressed={activeGroup.id === group.id}
             onClick={() => selectGroup(group)}
           >
-            <span>{group.marker}</span>{group.label}
+            <span className="dossier-tab-title">
+              <span className="dossier-tab-marker">{group.marker}</span>
+              <span>{group.label}</span>
+            </span>
+            <span className="dossier-tab-desc">{group.description}</span>
           </button>
         ))}
       </nav>
