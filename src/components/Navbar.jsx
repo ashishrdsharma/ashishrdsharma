@@ -3,7 +3,13 @@ import { profile } from '../data/portfolio';
 import { useTheme } from '../context/ThemeContext';
 import './Navbar.css';
 
-const NAV_IDS = ['blueprint', 'career', 'projects', 'academic-profile', 'essays'];
+const NAV_ITEMS = [
+  { id: 'blueprint', number: '01', label: 'Blueprint' },
+  { id: 'career', number: '02', label: 'Career & Internship' },
+  { id: 'projects', number: '03', label: 'Case Dossiers' },
+  { id: 'academic-profile', number: '04', label: 'Academics' },
+  { id: 'essays', number: '05', label: 'Essays' },
+];
 
 export default function Navbar() {
   const { theme, toggleTheme } = useTheme();
@@ -11,7 +17,7 @@ export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
-    const sections = NAV_IDS.map((id) => document.getElementById(id)).filter(Boolean);
+    const sections = NAV_ITEMS.map(({ id }) => document.getElementById(id)).filter(Boolean);
     if (!('IntersectionObserver' in window)) return undefined;
     const observer = new IntersectionObserver((entries) => {
       const visible = entries
@@ -55,70 +61,29 @@ export default function Navbar() {
         </button>
 
         <nav id="primary-navigation" className={`primary-navigation${menuOpen ? ' is-open' : ''}`} aria-label="Primary navigation">
-          <div className="nav-rows">
-            <div className="nav-row nav-row-top">
+          <div className="nav-links-group">
+            {NAV_ITEMS.map(({ id, number, label }) => (
               <a
-                className={`nav-link${activeSection === 'blueprint' ? ' is-active' : ''}`}
-                href="#blueprint"
-                aria-current={activeSection === 'blueprint' ? 'location' : undefined}
+                className={`nav-link${activeSection === id ? ' is-active' : ''}`}
+                href={`#${id}`}
+                key={id}
+                aria-current={activeSection === id ? 'location' : undefined}
                 onClick={closeMenu}
               >
-                <span className="nav-number">01</span>
-                <span>Blueprint</span>
+                <span className="nav-number">{number}</span>
+                <span>{label}</span>
               </a>
-              <span className="nav-sep" aria-hidden="true">|</span>
-              <a
-                className={`nav-link nav-link-career${activeSection === 'career' ? ' is-active' : ''}`}
-                href="#career"
-                aria-current={activeSection === 'career' ? 'location' : undefined}
-                onClick={closeMenu}
-              >
-                <span className="nav-number">02</span>
-                <span className="nav-career-stack">
-                  <span>Career &amp;</span>
-                  <span>Internship</span>
-                </span>
-              </a>
-            </div>
-            <div className="nav-row nav-row-bottom">
-              <a
-                className={`nav-link${activeSection === 'projects' ? ' is-active' : ''}`}
-                href="#projects"
-                aria-current={activeSection === 'projects' ? 'location' : undefined}
-                onClick={closeMenu}
-              >
-                <span className="nav-number">03</span>
-                <span>Case Dossiers</span>
-              </a>
-              <span className="nav-sep" aria-hidden="true">|</span>
-              <a
-                className={`nav-link${activeSection === 'academic-profile' ? ' is-active' : ''}`}
-                href="#academic-profile"
-                aria-current={activeSection === 'academic-profile' ? 'location' : undefined}
-                onClick={closeMenu}
-              >
-                <span className="nav-number">04</span>
-                <span>Academics</span>
-              </a>
-              <span className="nav-sep" aria-hidden="true">|</span>
-              <a
-                className={`nav-link${activeSection === 'essays' ? ' is-active' : ''}`}
-                href="#essays"
-                aria-current={activeSection === 'essays' ? 'location' : undefined}
-                onClick={closeMenu}
-              >
-                <span className="nav-number">05</span>
-                <span>Essays</span>
-              </a>
-            </div>
+            ))}
           </div>
 
           <div className="nav-utilities">
             <button className="theme-toggle" type="button" onClick={toggleTheme} aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}>
-              <span aria-hidden="true">{theme === 'light' ? '☼' : '◐'}</span> {theme === 'light' ? 'Slate' : 'Light'}
+              <span aria-hidden="true">{theme === 'light' ? '☼' : '◐'}</span>
+              <span>{theme === 'light' ? 'Slate' : 'Light'}</span>
             </button>
             <button className="print-link print-button" type="button" onClick={() => { closeMenu(); window.print(); }}>
-              <span aria-hidden="true">▤</span> Print CV
+              <span aria-hidden="true">▤</span>
+              <span>Print CV</span>
             </button>
           </div>
         </nav>
