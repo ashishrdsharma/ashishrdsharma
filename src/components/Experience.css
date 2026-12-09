@@ -13,8 +13,8 @@
 
 .experience-navigation {
   display: grid;
-  max-height: 860px;
-  overflow: auto;
+  max-height: none;
+  overflow: visible;
   align-content: start;
   border-right: 1px solid var(--rule-strong);
   background: var(--bg-well);
@@ -393,7 +393,8 @@
   }
 
   .experience-navigation {
-    max-height: 360px;
+    max-height: none;
+    overflow: visible;
     border-right: 0;
     border-bottom: 1px solid var(--rule-strong);
   }

@@ -4,15 +4,15 @@ import './CapabilityMap.css';
 
 export default function CapabilityMap() {
   const [selectedCapability, setSelectedCapability] = useState(0);
-  const [selectedNode, setSelectedNode] = useState(schematicCapabilities[0].defaultNode);
+  const [selectedNode, setSelectedNode] = useState(schematicCapabilities[0]?.defaultNode ?? 'tier1');
 
   const activeCapability = schematicCapabilities[selectedCapability] ?? schematicCapabilities[0];
-  const activeNode = activeCapability.nodes[selectedNode] ?? activeCapability.nodes.constraint;
+  const activeNode = activeCapability.nodes[selectedNode] ?? activeCapability.nodes.tier1;
   const schematicView = activeNode.schematic;
 
   const handleCapabilitySelect = (index) => {
     setSelectedCapability(index);
-    setSelectedNode(schematicCapabilities[index]?.defaultNode ?? 'constraint');
+    setSelectedNode(schematicCapabilities[index]?.defaultNode ?? 'tier1');
   };
 
   const handleNodeSelect = (nodeKey) => {
