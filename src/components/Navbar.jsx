@@ -9,7 +9,6 @@ const NAV_ITEMS = [
   { id: 'projects', number: '03', label: 'Case Dossiers' },
   { id: 'academic-profile', number: '04', label: 'Academic Profile' },
   { id: 'essays', number: '05', label: 'Essays' },
-  { id: 'faqs', number: '06', label: 'FAQs' },
 ];
 
 export default function Navbar() {

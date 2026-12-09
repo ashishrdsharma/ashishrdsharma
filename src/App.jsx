@@ -40,8 +40,8 @@ export default function App() {
           <Experience />
           <Projects />
           <Education />
-          <Essays />
           <FAQs />
+          <Essays />
         </main>
         <Footer />
       </div>

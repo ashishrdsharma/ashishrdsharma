@@ -15,7 +15,18 @@ export default function Education() {
           <section className="academic-block">
             <h3 className="subsection-label">ACADEMIC PEDIGREE</h3>
             <article className="education-card">
-              <span className="academic-marker" aria-hidden="true">BCA</span>
+              {education.logo ? (
+                <img
+                  className="academic-logo"
+                  src={education.logo}
+                  alt="Veer Bahadur Singh Purvanchal University logo"
+                  width="52"
+                  height="52"
+                  loading="lazy"
+                />
+              ) : (
+                <span className="academic-marker" aria-hidden="true">BCA</span>
+              )}
               <div><span className="timeline-date">{education.duration.replace(' - ', ' – ')}</span><h4>{education.degree}</h4><p>{education.institution}</p></div>
             </article>
             <div className="certification-list">

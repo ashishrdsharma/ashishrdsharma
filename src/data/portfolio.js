@@ -597,6 +597,7 @@ export const education = {
   degree: 'Bachelor of Computer Applications (BCA)',
   institution: 'Veer Bahadur Singh Purvanchal University (VBSPU), Jaunpur',
   duration: 'April 2011 - April 2014',
+  logo: '/bca-vbspu-logo.jpg',
 };
 
 export const certifications = [
@@ -621,44 +622,44 @@ export const projectManagement = [
 
 export const faqs = [
   {
-    question: 'What are your key areas of professional expertise?',
-    answer: 'Core expertise spans SEO strategy, technical SEO, on-page and off-page optimization, keyword research, competitor analysis, and organic search reporting using GA4, Google Search Console, Google Tag Manager, Ahrefs, SEMrush, and Screaming Frog—paired with frontend development in Angular, React.js, Next.js, JavaScript, and TypeScript, as well as Oracle D2K Forms, Reports, SQL, and PL/SQL.',
+    question: 'What is your professional background and what are your key areas of expertise?',
+    answer: 'With experience spanning SEO, frontend web development, and Oracle D2K enterprise software, core areas of expertise include SEO strategy, technical and on-page SEO, off-page optimization, keyword research, competitor analysis, website audits, responsive frontend development (Angular, React.js, Next.js, JavaScript, TypeScript), and database-driven Oracle Forms and Reports applications using SQL and PL/SQL.',
   },
   {
-    question: 'What types of SEO projects have you worked on?',
-    answer: 'SEO project experience covers B2B e-commerce and corporate gifting (NineToFive, Giftalove), B2B SaaS and software platforms (Clavis Technologies, QuickReviewer), global manufacturing and export catalogs (CCGrass, Neo Essential Oils), healthcare and travel portals (Delhi Physio, WayToIndia), real estate investing (Ella X Estates), and digital media and lifestyle websites (Hustler, Sofiya Jain).',
+    question: 'What is your approach to technical SEO, website audits, and search engine optimization?',
+    answer: 'Optimization begins with structured technical audits covering crawlability, indexing, metadata, URL structure, and site architecture using Screaming Frog SEO Spider and Google Search Console. This is paired with search-intent keyword research and competitor analysis via Google Keyword Planner, Ahrefs, and SEMrush, followed by on-page content/heading optimization, off-page link-building, and continuous organic tracking in Google Analytics 4 and Search Console.',
   },
   {
-    question: 'What frontend and web development projects have you delivered?',
-    answer: 'Frontend and web development work includes AI recruitment and career platforms (HiringScout.ai, Zevriko), B2B corporate gifting and utility web apps (MingoKart, Free29), independent delivery of the Unlimits Admin Panel, collaborative development on Ella X Estates, UI and API work on Clavisign and Whiteboard Admin Panel, critical stability bug fixes on SkillInventory, and BookConnect.',
+    question: 'Which frontend technologies and modern JavaScript frameworks do you work with?',
+    answer: 'Primary frontend development work uses Angular, React.js, Next.js, JavaScript (ES6), and TypeScript alongside HTML5, CSS3, Bootstrap, jQuery, Ajax, and WordPress. These technologies have been applied across single-page applications, administrative dashboards, e-commerce storefronts, real estate investing platforms, and interactive web products.',
   },
   {
-    question: 'What is your experience with ERP and Oracle D2K?',
-    answer: 'Worked as a Software Developer on Oracle D2K (10g/11g) Forms, Reports, SQL, and PL/SQL at SKS Ispat & Power Ltd. and Nippon Data System Pvt. Ltd. Responsibilities included developing and customizing Oracle D2K reports for Newton-ERP, analyzing functional change requests, collaborating with functional teams on unit testing and delivery, and supporting client ERP engagements including Bala-Ji Action Tesa, FCML, and Lazar India.',
+    question: 'How do you handle website architecture, responsive development, and UI/UX implementation?',
+    answer: 'Interfaces are built with semantic HTML, clean CSS layout systems, and mobile-first responsiveness so applications perform reliably across desktop, tablet, and mobile viewports. Experience includes leading UI design and API integration for Clavisign, delivering the Unlimits Admin Panel independently, and supporting user experience and performance improvements on web platforms such as 2by2 and EllaXestate.',
   },
   {
-    question: 'What was your role in developing HiringScout.ai and Zevriko?',
-    answer: 'Both HiringScout.ai and Zevriko are referenced under ARD Web Solution (Freelancer), where responsibilities span frontend interface development, responsive UI implementation, API integration, application debugging, frontend performance optimization, and technical SEO execution for search visibility.',
+    question: 'What backend integration, API, and database development experience do you have?',
+    answer: 'Frontend engineering roles include integrating REST APIs and modules in close collaboration with backend teams—such as setting up Monitor and Student modules on the Whiteboard Admin Panel, integrating APIs for Clavisign, and validating endpoints with Postman. Database and server-side foundations include PHP and Oracle Database internship work (BlueNetVista), MySQL, and professional Oracle D2K (10g/11g), SQL, and PL/SQL application development.',
   },
   {
-    question: 'Do you have experience working with international clients and businesses?',
-    answer: 'Yes. At ARD Web Solution, responsibilities explicitly include managing SEO activities for both domestic and international clients and coordinating with cross-functional teams. Portfolio references also include globally oriented businesses such as CCGrass, QuickReviewer, Neo Essential Oils, WayToIndia, Clavis Technologies, and Hustler.',
+    question: 'What is your experience with ERP systems and Oracle D2K?',
+    answer: 'Served as a Software Developer at SKS Ispat & Power Ltd. (Raipur) and Nippon Data System Pvt. Ltd. (Noida), working with Oracle D2K (10g/11g), Oracle Forms, Oracle Reports, SQL, and PL/SQL. Responsibilities covered developing and customizing Oracle D2K reports for Newton-ERP, analyzing functional change requests, collaborating with functional teams on unit testing and delivery, and supporting client ERP engagements including Bala-Ji Action Tesa, FCML, and Lazar India.',
   },
   {
-    question: 'What is your approach to SEO strategy and website optimization?',
-    answer: 'Work follows a structured technical-first process: auditing website crawlability, indexing, metadata, and architecture with Screaming Frog and Google Search Console; conducting search-intent keyword research and competitor analysis with Google Keyword Planner, Ahrefs, and SEMrush; executing on-page and off-page optimization; and tracking organic traffic and search performance in GA4 and Search Console.',
+    question: 'What was your involvement in platforms such as HiringScout.ai and Zevriko?',
+    answer: 'Both HiringScout.ai (an AI recruiting platform for sourcing and automated screening) and Zevriko (an AI-powered smart hiring and career platform) are referenced under ARD Web Solution (Freelancer), where work spans developing responsive web interfaces, API integration, application debugging, frontend performance optimization, and technical SEO implementation.',
   },
   {
-    question: 'Are you available for freelance, contract or full-time opportunities?',
-    answer: 'Currently working independently as an SEO Specialist and Frontend Developer (Freelancer) at ARD Web Solution since May 2025, backed by prior full-time experience in software development, SEO, and frontend engineering. Open to discussing freelance engagements, contract consulting, and full-time roles aligned with technical SEO and frontend development.',
+    question: 'How do you approach website performance, technical optimization, and troubleshooting?',
+    answer: 'Troubleshooting combines frontend debugging, code optimization, and technical SEO diagnostics. Documented work includes resolving critical frontend defects and improving overall stability on SkillInventory, optimizing performance on 2by2, debugging API-driven interfaces at ARD Web Solution, and auditing crawl/indexing issues across client websites.',
   },
   {
-    question: 'What industries have you worked with?',
-    answer: 'Experience and projects span six industry groups: Travel & Commerce (Travel, Tourism & Hospitality; E-commerce & Retail), Digital Platforms & Enterprise (IT, Software & Technology; Digital Media & Entertainment; Recruitment, HR & Workforce), Property & Finance (Real Estate & Construction; Banking, Finance & Insurance), Health & Education (Healthcare & Medical; Education & Learning), Industrial & Mobility (Manufacturing & Industrial; Automotive & Transportation), and Marketing & Creative Services.',
+    question: 'Are you available for freelance, contract, or full-time collaboration opportunities?',
+    answer: 'Currently working as an independent SEO Specialist and Frontend Developer (Freelancer) at ARD Web Solution since May 2025, following full-time engineering and SEO roles at Clavis Technologies Pvt. Ltd. and prior software firms. Available to discuss freelance projects, contract engagements, and full-time roles aligned with technical SEO and frontend development.',
   },
   {
-    question: 'How can someone contact you for a project or collaboration?',
-    answer: 'You can reach out directly via email at ashishrdsharma@gmail.com, by phone or WhatsApp at +91 9151600297, or through LinkedIn at linkedin.com/in/ashishrdsharma. Based in New Delhi, India, and available for remote as well as on-site collaboration.',
+    question: 'How do you manage project delivery, development workflows, and technical consultation?',
+    answer: 'Delivery follows end-to-end execution from requirement gathering and scope alignment with backend and frontend teams through testing and deployment, supported by Git, Postman, and JIRA. For domestic and international clients, consultation covers technical audits, reporting, change-request analysis, and direct communication via email (ashishrdsharma@gmail.com), phone/WhatsApp (+91 9151600297), or LinkedIn.',
   },
 ];
 

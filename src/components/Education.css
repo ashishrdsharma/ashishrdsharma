@@ -16,6 +16,21 @@
   margin-top: 0;
 }
 
+.academic-profile-section .education-card {
+  grid-template-columns: 54px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+.academic-profile-section .academic-logo {
+  width: 54px;
+  height: 54px;
+  padding: 3px;
+  border: 1px solid var(--rule);
+  background: #fff;
+  object-fit: contain;
+}
+
 .industry-block .industry-intro {
   margin: -4px 0 12px;
   color: var(--ink-secondary);

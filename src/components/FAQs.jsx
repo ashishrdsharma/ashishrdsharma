@@ -18,10 +18,9 @@ export default function FAQs() {
     <section id="faqs" className="content-section anchor-section faqs-section" aria-labelledby="faqs-title">
       <div className="faqs-layout">
         <aside className="faqs-sidebar" aria-label="FAQs introduction">
-          <span className="section-code">SECTION 06 // FREQUENTLY ASKED QUESTIONS</span>
           <h2 id="faqs-title">FAQs</h2>
           <p className="faqs-intro">
-            Answers to common questions about professional experience, technical SEO and frontend skills, delivered projects, and collaboration inquiries.
+            Answers to common questions about professional experience, technical SEO, frontend and full-stack development, website architecture, modern web technologies, UI/UX implementation, ERP and Oracle D2K, AI-powered platforms, delivered projects, technical problem-solving, development workflows, and professional collaboration opportunities.
           </p>
           <div className="faqs-sidebar-meta">
             <div>
