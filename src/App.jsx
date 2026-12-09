@@ -7,6 +7,7 @@ import Projects from './components/Projects';
 import Education from './components/Education';
 import Experience from './components/Experience';
 import Essays from './components/Essays';
+import FAQs from './components/FAQs';
 import Footer from './components/Footer';
 import ResumePrint from './components/ResumePrint';
 
@@ -40,6 +41,7 @@ export default function App() {
           <Projects />
           <Education />
           <Essays />
+          <FAQs />
         </main>
         <Footer />
       </div>

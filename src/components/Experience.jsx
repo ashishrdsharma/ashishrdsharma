@@ -154,21 +154,24 @@ function ExperienceDetails({ entry, expandedRoleIndex, onRoleToggle }) {
   );
 }
 
-const professionalExperience = experience.filter((entry) => entry.category !== 'internship');
-const internshipExperience = experience.filter((entry) => entry.category === 'internship');
+function getEmploymentCategory(entry) {
+  if (entry.category === 'internship') return 'Internship';
+  if (entry.employmentType?.startsWith('Full-time')) return 'Full-time';
+  if (entry.roles[0]?.role.includes('(Freelancer)')) return 'Freelance';
+  return 'Employment';
+}
 
 export default function Experience() {
   const [selectedIndex, setSelectedIndex] = useState(0);
   const [expandedRoleIndex, setExpandedRoleIndex] = useState(0);
-  const [expandedInternshipRoleIndex, setExpandedInternshipRoleIndex] = useState(0);
-  const selectedExperience = professionalExperience[selectedIndex] ?? professionalExperience[0];
+  const selectedExperience = experience[selectedIndex] ?? experience[0];
 
   return (
     <section id="career" className="content-section anchor-section career-section" aria-labelledby="career-title">
       <SectionHeading
         code="SECTION 02 // CHRONOLOGY & PEDIGREE"
         title="Career Progression and Internship"
-        description="Select a professional experience or review documented internship details."
+        description="Select a professional experience or internship entry to view its documented role details."
         id="career-title"
       />
       <div className="career-experience-layout">
@@ -176,15 +179,17 @@ export default function Experience() {
           <h3 className="subsection-label">PROFESSIONAL EXPERIENCE</h3>
           <div className="experience-browser">
             <nav className="experience-navigation" aria-label="Professional experience">
-              {professionalExperience.map((entry, index) => {
+              {experience.map((entry, index) => {
                 const isSelected = selectedIndex === index;
+                const isInternship = entry.category === 'internship';
+                const categoryLabel = getEmploymentCategory(entry);
                 const companyDuration = entry.employmentType
                   ?? formatDuration(entry.duration ?? entry.roles[0].duration);
                 const roleNames = entry.roles.map((role) => role.role).join(' · ');
 
                 return (
                   <button
-                    className={`experience-nav-button${isSelected ? ' is-selected' : ''}`}
+                    className={`experience-nav-button${isSelected ? ' is-selected' : ''}${isInternship ? ' is-internship' : ''}`}
                     key={entry.company}
                     type="button"
                     aria-pressed={isSelected}
@@ -195,7 +200,12 @@ export default function Experience() {
                   >
                     <CompanyMark entry={entry} />
                     <span className="experience-nav-copy">
-                      <strong>{entry.company}</strong>
+                      <span className="experience-nav-title-row">
+                        <strong>{entry.company}</strong>
+                        <span className={`experience-category-tag${isInternship ? ' is-internship' : ''}`}>
+                          {categoryLabel}
+                        </span>
+                      </span>
                       <span className="experience-nav-roles">{roleNames}</span>
                       <span className="experience-nav-location">{entry.location}</span>
                       <span className="timeline-date">{companyDuration}</span>
@@ -211,23 +221,6 @@ export default function Experience() {
             />
           </div>
         </div>
-
-        {internshipExperience.length > 0 && (
-          <div className="career-internship-block">
-            <h3 className="subsection-label">INTERNSHIP</h3>
-            <div className="internship-list">
-              {internshipExperience.map((entry) => (
-                <div className="internship-card-wrap" key={entry.company}>
-                  <ExperienceDetails
-                    entry={entry}
-                    expandedRoleIndex={expandedInternshipRoleIndex}
-                    onRoleToggle={(index) => setExpandedInternshipRoleIndex((current) => current === index ? null : index)}
-                  />
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
       </div>
     </section>
   );

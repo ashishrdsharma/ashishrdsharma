@@ -160,6 +160,9 @@ export default function Projects() {
                 <span className="dossier-choice-copy">
                   <span className="dossier-meta">{activeGroup.label.toUpperCase()}</span>
                   <strong>{projectName(project)}</strong>
+                  {project.shortDescription && (
+                    <span className="dossier-choice-desc">{project.shortDescription}</span>
+                  )}
                 </span>
                 <span className="dossier-chevron" aria-hidden="true">›</span>
               </button>

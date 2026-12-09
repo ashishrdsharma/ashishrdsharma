@@ -42,12 +42,12 @@ export default function Education() {
               ))}
             </div>
           </section>
-          <section className="academic-block delivery-block">
-            <h3 className="subsection-label">PROJECT DELIVERY</h3>
-            <ul className="delivery-list">{projectManagement.map((item) => <li key={item}>{item}</li>)}</ul>
-          </section>
         </div>
       </div>
+      <section className="academic-block delivery-block">
+        <h3 className="subsection-label">PROJECT DELIVERY</h3>
+        <ul className="delivery-list">{projectManagement.map((item) => <li key={item}>{item}</li>)}</ul>
+      </section>
     </section>
   );
 }

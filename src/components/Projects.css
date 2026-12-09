@@ -60,6 +60,15 @@
   grid-template-columns: minmax(0, 1fr);
 }
 
+.project-browser .dossier-choice-copy > .dossier-choice-desc {
+  color: var(--ink-secondary);
+  font-size: 0.74rem;
+  line-height: 1.42;
+  white-space: normal;
+  overflow: visible;
+  text-overflow: clip;
+}
+
 @media (max-width: 760px) {
   .project-category-tabs {
     grid-template-columns: minmax(0, 1fr);
