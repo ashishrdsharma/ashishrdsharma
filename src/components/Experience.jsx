@@ -161,10 +161,58 @@ function getEmploymentCategory(entry) {
   return 'Employment';
 }
 
+const regularExperience = experience.filter((entry) => entry.category !== 'internship');
+const internshipExperience = experience.filter((entry) => entry.category === 'internship');
+const orderedExperience = [...regularExperience, ...internshipExperience];
+
+function ExperienceNavGroup({ label, entries, selectedCompany, onSelect, isInternshipGroup = false }) {
+  return (
+    <div className={`experience-nav-group${isInternshipGroup ? ' is-internship-group' : ''}`}>
+      <div className="experience-nav-group-label">{label}</div>
+      {entries.map((entry) => {
+        const isSelected = selectedCompany === entry.company;
+        const isInternship = entry.category === 'internship';
+        const categoryLabel = getEmploymentCategory(entry);
+        const companyDuration = entry.employmentType
+          ?? formatDuration(entry.duration ?? entry.roles[0].duration);
+        const roleNames = entry.roles.map((role) => role.role).join(' · ');
+
+        return (
+          <button
+            className={`experience-nav-button${isSelected ? ' is-selected' : ''}${isInternship ? ' is-internship' : ''}`}
+            key={entry.company}
+            type="button"
+            aria-pressed={isSelected}
+            onClick={() => onSelect(entry.company)}
+          >
+            <CompanyMark entry={entry} />
+            <span className="experience-nav-copy">
+              <span className="experience-nav-title-row">
+                <strong>{entry.company}</strong>
+                <span className={`experience-category-tag${isInternship ? ' is-internship' : ''}`}>
+                  {categoryLabel}
+                </span>
+              </span>
+              <span className="experience-nav-roles">{roleNames}</span>
+              <span className="experience-nav-location">{entry.location}</span>
+              <span className="timeline-date">{companyDuration}</span>
+            </span>
+          </button>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function Experience() {
-  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [selectedCompany, setSelectedCompany] = useState(orderedExperience[0]?.company);
   const [expandedRoleIndex, setExpandedRoleIndex] = useState(0);
-  const selectedExperience = experience[selectedIndex] ?? experience[0];
+  const selectedExperience = orderedExperience.find((entry) => entry.company === selectedCompany) ?? orderedExperience[0];
+
+  const handleSelectCompany = (company) => {
+    setSelectedCompany(company);
+    setExpandedRoleIndex(0);
+  };
 
   return (
     <section id="career" className="content-section anchor-section career-section" aria-labelledby="career-title">
@@ -178,41 +226,22 @@ export default function Experience() {
         <div className="career-column">
           <h3 className="subsection-label">PROFESSIONAL EXPERIENCE</h3>
           <div className="experience-browser">
-            <nav className="experience-navigation" aria-label="Professional experience">
-              {experience.map((entry, index) => {
-                const isSelected = selectedIndex === index;
-                const isInternship = entry.category === 'internship';
-                const categoryLabel = getEmploymentCategory(entry);
-                const companyDuration = entry.employmentType
-                  ?? formatDuration(entry.duration ?? entry.roles[0].duration);
-                const roleNames = entry.roles.map((role) => role.role).join(' · ');
-
-                return (
-                  <button
-                    className={`experience-nav-button${isSelected ? ' is-selected' : ''}${isInternship ? ' is-internship' : ''}`}
-                    key={entry.company}
-                    type="button"
-                    aria-pressed={isSelected}
-                    onClick={() => {
-                      setSelectedIndex(index);
-                      setExpandedRoleIndex(0);
-                    }}
-                  >
-                    <CompanyMark entry={entry} />
-                    <span className="experience-nav-copy">
-                      <span className="experience-nav-title-row">
-                        <strong>{entry.company}</strong>
-                        <span className={`experience-category-tag${isInternship ? ' is-internship' : ''}`}>
-                          {categoryLabel}
-                        </span>
-                      </span>
-                      <span className="experience-nav-roles">{roleNames}</span>
-                      <span className="experience-nav-location">{entry.location}</span>
-                      <span className="timeline-date">{companyDuration}</span>
-                    </span>
-                  </button>
-                );
-              })}
+            <nav className="experience-navigation" aria-label="Professional experience and internship">
+              <ExperienceNavGroup
+                label="EMPLOYMENT"
+                entries={regularExperience}
+                selectedCompany={selectedCompany}
+                onSelect={handleSelectCompany}
+              />
+              {internshipExperience.length > 0 && (
+                <ExperienceNavGroup
+                  label="INTERNSHIP"
+                  entries={internshipExperience}
+                  selectedCompany={selectedCompany}
+                  onSelect={handleSelectCompany}
+                  isInternshipGroup
+                />
+              )}
             </nav>
             <ExperienceDetails
               entry={selectedExperience}

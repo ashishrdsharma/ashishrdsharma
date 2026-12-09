@@ -13,11 +13,34 @@
 
 .experience-navigation {
   display: grid;
-  max-height: 760px;
+  max-height: 860px;
   overflow: auto;
   align-content: start;
   border-right: 1px solid var(--rule-strong);
   background: var(--bg-well);
+}
+
+.experience-nav-group {
+  display: grid;
+}
+
+.experience-nav-group-label {
+  padding: 8px 12px;
+  border-bottom: 1px solid var(--rule-strong);
+  background: color-mix(in srgb, var(--bg-surface) 55%, var(--bg-well));
+  color: var(--ink-muted);
+  font: 600 0.62rem/1.2 var(--font-mono);
+  letter-spacing: 0.08em;
+}
+
+.experience-nav-group.is-internship-group .experience-nav-group-label {
+  border-top: 1px solid var(--rule-strong);
+  border-left: 3px solid var(--accent-blue);
+  color: var(--accent-blue);
+}
+
+.experience-nav-button.is-internship.is-selected {
+  border-left-color: var(--accent-blue);
 }
 
 .experience-nav-button {

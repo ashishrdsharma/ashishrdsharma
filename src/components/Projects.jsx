@@ -39,8 +39,7 @@ function projectName(project) {
 }
 
 function hasDocumentedScope(project) {
-  if (!project.scope) return false;
-  return !/not supplied|not provided|not itemized|not verified|^listed as .*project reference|^project reference supplied|^company project reference supplied|^original resume project reference/i.test(project.scope);
+  return Boolean(project.scope && project.scope.trim().length > 0);
 }
 
 function ProjectDetails({ project, group }) {
