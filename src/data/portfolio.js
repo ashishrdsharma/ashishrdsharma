@@ -48,6 +48,113 @@ export const capabilities = [
   },
 ];
 
+export const schematicCapabilities = [
+  {
+    id: 'seo-strategy',
+    number: '01',
+    circuitCode: 'CIRCUIT 01 // SEO-TECH',
+    title: 'SEO Strategy & Technical SEO',
+    tier1: {
+      label: 'TIER 01 // TECHNICAL & ON-PAGE INPUT',
+      value: 'On-Page, Off-Page & Technical Site Audits',
+    },
+    constraint: {
+      number: '01',
+      label: 'AUDIT PARAMETERS',
+      value: 'Crawlability, Indexing, Metadata & Structure',
+      detail: 'Evaluates site architecture, crawl paths, indexation coverage, canonical and meta tag structure, internal linking, and off-page backlink profiles across Screaming Frog and Google Search Console.',
+      deliverables: ['Website Audits', 'Crawlability & Indexing', 'On-Page Metadata', 'Link Acquisition'],
+    },
+    tier2: {
+      label: 'TIER 02 // DIAGNOSTIC & SEO TOOLING',
+      value: 'Screaming Frog · Google Search Console · Ahrefs · SEMrush',
+    },
+    tier3: {
+      label: 'TIER 03 // SEARCH HEALTH & VISIBILITY',
+      value: 'Clean Indexing · Authority · Organic Search Readiness',
+    },
+    sourceNote: 'SEO capabilities are based on documented SEO knowledge, technical optimization practices, website audits, and supplied project information. No unverified client outcomes or performance figures are implied.',
+  },
+  {
+    id: 'organic-growth',
+    number: '02',
+    circuitCode: 'CIRCUIT 02 // ORGANIC',
+    title: 'Organic Growth & Search Optimization',
+    tier1: {
+      label: 'TIER 01 // RESEARCH & INTENT INPUT',
+      value: 'Keyword Research & Competitor Analysis',
+    },
+    constraint: {
+      number: '02',
+      label: 'OPTIMIZATION FOCUS',
+      value: 'Search Intent, Content Gaps & Rankings',
+      detail: 'Maps high-relevance keywords by search intent, volume, and competition alongside competitor backlink and content benchmarking, tracked through GA4, Google Tag Manager, and Search Console.',
+      deliverables: ['Keyword Research', 'Competitor Analysis', 'Content Alignment', 'GA4 & GSC Reporting'],
+    },
+    tier2: {
+      label: 'TIER 02 // ANALYTICS & MEASUREMENT STACK',
+      value: 'GA4 · Google Tag Manager · Keyword Planner · GSC',
+    },
+    tier3: {
+      label: 'TIER 03 // ORGANIC PERFORMANCE',
+      value: 'Data-Driven Content Strategy · Traffic Analysis',
+    },
+    sourceNote: 'Organic growth capabilities reflect search optimization, content analysis, keyword research, and organic performance evaluation. No unverified traffic growth or ranking improvements are claimed.',
+  },
+  {
+    id: 'software-development',
+    number: '03',
+    circuitCode: 'CIRCUIT 03 // SW-DEV',
+    title: 'Software Development',
+    tier1: {
+      label: 'TIER 01 // APPLICATION & UI INPUT',
+      value: 'Frontend Interfaces, APIs & Database Workflows',
+    },
+    constraint: {
+      number: '03',
+      label: 'ENGINEERING SCOPE',
+      value: 'Responsive UI, Stability & Cross-Team Delivery',
+      detail: 'Covers building responsive SPAs and admin panels in Angular, React.js, Next.js, and TypeScript, integrating REST APIs with backend teams, debugging defects, and maintaining database-backed modules.',
+      deliverables: ['Responsive Interfaces', 'API Integration', 'Bug Fixing & Stability', 'Git & Postman'],
+    },
+    tier2: {
+      label: 'TIER 02 // FRAMEWORKS, APIS & DATA STACK',
+      value: 'Angular · React.js · Next.js · TypeScript · MySQL · Git',
+    },
+    tier3: {
+      label: 'TIER 03 // PRODUCTION WEB DELIVERY',
+      value: 'Responsive SPAs · Admin Panels · Reliable Releases',
+    },
+    sourceNote: 'Software development capabilities reflect frontend and backend development, application engineering, and the supplied project information. No unverified production deployments are implied.',
+  },
+  {
+    id: 'erp-development',
+    number: '04',
+    circuitCode: 'CIRCUIT 04 // ERP-D2K',
+    title: 'ERP & Business Process Development',
+    tier1: {
+      label: 'TIER 01 // ENTERPRISE & DATA INPUT',
+      value: 'Business Forms, Change Requests & Data Rules',
+    },
+    constraint: {
+      number: '04',
+      label: 'OPERATIONAL SCOPE',
+      value: 'Functional Workflows, Validation & Unit Testing',
+      detail: 'Focuses on Oracle D2K (10g/11g) Forms and Reports development, SQL and PL/SQL query logic, functional change-request analysis, and collaborative unit testing for Newton-ERP and enterprise clients.',
+      deliverables: ['Oracle Forms & Reports', 'SQL & PL/SQL', 'Change Requests', 'Unit Testing'],
+    },
+    tier2: {
+      label: 'TIER 02 // ORACLE D2K & DATABASE LAYER',
+      value: 'Oracle D2K (10g/11g) · Forms · Reports · SQL · PL/SQL',
+    },
+    tier3: {
+      label: 'TIER 03 // ENTERPRISE REPORTING',
+      value: 'Customized Business Reports · ERP Workflows',
+    },
+    sourceNote: 'ERP capabilities reflect business process workflows, form development, data handling, reporting, and application functionality. No unverified enterprise implementations are implied.',
+  },
+];
+
 export const valueProposition = [
   {
     number: '01',
